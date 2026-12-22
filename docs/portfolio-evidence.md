@@ -7,29 +7,21 @@ Audited 2026-07-28 against local clones in `~/dev/` and the GitHub account
 
 Re-audited 2026-08-05 (Phase 10) against the same local repositories:
 registered-user count verified and published (see the verification record
-below), ResolveOS header-alias count corrected 29 → 28 (recount of
-`arg-crm.js` `HEADER_KEY_MAP`, 28 keys), ResolveOS commit count refreshed
-33 → 34 (`git rev-list --count HEAD`, 2025-12-21 through 2026-02-24; the
-original one-month build was 33 commits, the 2026-02-24 refactor commit is
-the 34th), and the 878-commit note below normalized.
+below), and the 878-commit note below normalized.
+
+**Velocity Labs update (2026-11-06).** Product claims were re-audited against
+the private repositories at these commits: `resolveos` `staging` `5e2d5cb` and
+`main` `e09b981`, `rivyx-platform` `main` `de586c9`, `plate` `main` `10fc704`, and
+`VF-Client-Dashboard` `main` `ce1d30d`. Experience, skills, and education now
+follow `Jefrey_Peralta_Master_Resume.pdf`. Where the resume describes product
+status differently, the site follows this ledger.
 
 **Confidence scale:** High = measured directly from files/history · Medium =
 stated in Jefrey's own docs and consistent with code · Low = unverifiable.
 
-**Repositioning note (2026-08-16).** The portfolio was repositioned around
-forward deployed / applied AI engineering as a career specialization. Rules
-enforced during that pass: "Forward Deployed Engineer" is never presented
-as a past formal job title (guarded by a test in
-`src/data/content.test.ts`); every technology added to the skill groups in
-this pass traces to existing rows in this ledger (Python and FastAPI via
-VELOBOT, Cloudflare via the waitlist edge API and the live site, market
-data via the protobuf-over-WSS consumer); no new metrics or customers were
-claimed. `public/resume.pdf` provenance changed: it is now generated from
-`docs/resume-print.html` via `npm run resume:pdf` (Playwright PDF export),
-mirroring the structure of the original official resume (commit `935617d`)
-with the updated positioning; the original upload remains in git history.
-The phone number appears in the PDF only, matching the original resume;
-the site itself still omits it.
+**Resume source.** `public/resume.pdf` is a document supplied directly by
+Jefrey and is never generated. The phone number appears in the PDF only; the
+site itself omits it.
 
 ## Published claims
 
@@ -65,18 +57,33 @@ the site itself still omits it.
 | Launch-day realtime incident + fix | Velocity Platform | `ARCHITECTURE.md:477` + migration `20260504000003` | VF-Client-Dashboard | High | Yes | described in case study "What failed" |
 | Chapter Two transition (prop-firm wind-down → trader OS direction) | Velocity Platform | `lib/transition/chapter-two.ts`; final commits disable new purchases | VF-Client-Dashboard | High | Yes | "the evaluation business was deliberately wound down in July 2026 as the product pivots" |
 | app.velocityfunds.io production deployment | Velocity Platform | 64 URL references in code; ARCHITECTURE.md launch record | VF-Client-Dashboard | High | Yes | as stated |
-| ResolveOS replaced a spreadsheet workflow | ResolveOS | README; 28 real-world CSV header aliases incl. `"increase date or fixed until paid"`; terminology-rename commits | ARG-Collectors-Hub | High | Yes | as stated |
-| Hand-written CSV parser (RFC-4180-style) | ResolveOS | `src/lib/arg-crm.js:99-141` state machine: quoted fields, escaped quotes, embedded newlines | ARG-Collectors-Hub | High | Yes | as stated |
-| Fuzzy header mapping — 28 aliases → 12 canonical keys | ResolveOS | `arg-crm.js:26-55` — `HEADER_KEY_MAP` has exactly 28 keys (recounted 2026-08-05; the earlier 29 was a miscount) | ARG-Collectors-Hub | High | Yes | as stated |
-| Import dedup via composite keys, append/replace modes | ResolveOS | `page.js:1423-1429`, `:1549-1559` | ARG-Collectors-Hub | High | Yes | noted honestly as client-side (no DB unique constraint) |
-| Age-based follow-up prioritization P0–P3 | ResolveOS | `arg-crm.js:244-292` | ARG-Collectors-Hub | High | Yes | as stated |
-| Month-end payment archival with denormalized snapshots | ResolveOS | `page.js:776-831` `maybeResetMonthlyPayments` | ARG-Collectors-Hub | High | Yes | as stated |
-| Timezone-safe date handling (local-midday storage) | ResolveOS | `page.js:54-66`, final commit `96df026` | ARG-Collectors-Hub | High | Yes | as stated |
-| 7-stage settlement pipeline w/ weighted forecasting | ResolveOS | `arg-crm.js:4-22`, `:674-679` | ARG-Collectors-Hub | High | Yes | as stated |
-| 7-table Supabase data model, per-user scoping | ResolveOS | 53 `supabase.from()` sites; `.eq("user_id", …)` on ~40 | ARG-Collectors-Hub | High | Yes | as stated |
-| ~5,600 LOC original build over 31 days, sole author; 34 commits total | ResolveOS | `git log`; `wc -l`; `git rev-list --count HEAD` = 34 (2025-12-21 → 2026-02-24; the original build was 33 commits in 31 days, then the 2026 refactor) | ARG-Collectors-Hub | High | Yes | site says "roughly 5,600 lines over 31 days" for the original build and notes the 2026 refactor |
-| No committed secrets or PII | ResolveOS | full-history regex sweep (agent audit) | ARG-Collectors-Hub | High | Yes | supports "synthetic data only" statement |
-| www.velocityfunds.io is live | velocityfunds.io site | `curl` 2026-07-29: HTTP 200, title "Velocity Funds \| Accelerate Your Edge", Vercel + Cloudflare | live check | High | Yes | live link on card |
+| Independent Velocity Labs product, recovery CRM | ResolveOS | Repository and product docs | `resolveos` (private) | High | Yes | case study |
+| In production: Accounts, Workspace, notes, worklists, opportunities, payment logging, dashboard, CSV import | ResolveOS | Routes and migrations on `main` `e09b981` | `resolveos` | High | Yes | "In production" row |
+| Works on staging: Home, Work Queue, portfolio scopes, capabilities, Reports overview, global search | ResolveOS | Routes and CRM migrations on `staging` `5e2d5cb` | `resolveos` | High | Yes | "Works on staging" row |
+| Staging demo: Command Center, Offer Desk, approvals, client rules, Client Portal, settlement, simulated ledger, analytics | ResolveOS | Demo schema and domain adapter on `staging` | `resolveos` | High | Yes | "Staging demo" row, and labeled in captions |
+| Demo adapter excluded from production builds, checked by a bundle scan in CI | ResolveOS | `scripts/ci/bundle-scan.mjs`; `NEXT_PUBLIC_RESOLVEOS_ENVIRONMENT` build literal; `.github/workflows/ci.yml` | `resolveos` | High | Yes | as stated |
+| AI: deterministic Ask and Account briefs on staging; gated model layer never run live | ResolveOS | `src/lib/ai/ask.js`, `accountBrief.js`; `store: false`; strict JSON schema; no recorded live call | `resolveos` | High | Yes | "AI capabilities are in development" |
+| Writes through named commands with expected versions and atomic audit events; RLS is read-only | ResolveOS | CRM migrations: public invoker wrappers, private definer functions, event log | `resolveos` | High | Yes | as stated |
+| 15 CRM tables, 26 write commands, 20 reads | ResolveOS | Counted from CRM migrations at `5e2d5cb` | `resolveos` | High | Yes | as stated |
+| 681 unit tests in CI | ResolveOS | CI run for `5e2d5cb`, 681 of 681 passing | `resolveos` | High | Yes | as stated |
+| 32 header aliases onto 13 fields | ResolveOS | Header map at `5e2d5cb` | `resolveos` | High | Yes | as stated |
+| Queue refresh behavior: visible only, backoff, drafts preserved | ResolveOS | `tests/workspace-layout.browser.mjs` freshness assertions | `resolveos` | High | Yes | as stated |
+| White-label trader portal and firm console, one isolated stack per firm, no tenant column | RIVYX | `ARCHITECTURE.md` section 1; 0 occurrences of `tenant_id` in migrations | `rivyx-platform` (private) | High | Yes | as stated |
+| Trading interfaces stay outside the platform | RIVYX | `ARCHITECTURE.md` section 1 | `rivyx-platform` | High | Yes | as stated |
+| Read-back confirmation for provisioning | RIVYX | `ARCHITECTURE.md` section 5.2 | `rivyx-platform` | High | Yes | as stated |
+| Deterministic usage metering with a SHA-256 of ordered detail | RIVYX | `docs/DECISIONS.md`; metering migration | `rivyx-platform` | High | Yes | as stated |
+| CI gates with must-fail fixtures, rebuild from zero, generated-types drift check | RIVYX | `.github/workflows/ci.yml`; `ARCHITECTURE.md` | `rivyx-platform` | High | Yes | as stated |
+| Ported code records its origin | RIVYX | `Ported-From` commit trailers; `docs/ORIGIN.md` | `rivyx-platform` | High | Yes | as stated |
+| 11 workspaces, 19 tables, 29 policies, 433 tests in 55 files | RIVYX | Counted at `de586c9` | `rivyx-platform` | High | Yes | as stated |
+| No customers; payments fake; payout rail stubbed; risk read-only; AI modules planned; live connector partial | RIVYX | `docs/PHASE.md`; `ARCHITECTURE.md`; module configuration | `rivyx-platform` | High | Yes | "Current state" |
+| iOS meal planner, local-first, no accounts or backend | PLATE | `README.md` | `plate` (private) | High | Yes | as stated |
+| Deterministic planner; hard constraints as filters, preferences as weighted scores | PLATE | `README.md`; `docs/planner.md` | `plate` | High | Yes | as stated |
+| Allergens derived from ingredients; decoder rejects declared values | PLATE | `docs/content.md` | `plate` | High | Yes | as stated |
+| Food value and estimated basket as separate numbers | PLATE | `docs/pricing.md` | `plate` | High | Yes | as stated |
+| One stored inventory number, the rest derived | PLATE | `docs/inventory.md` | `plate` | High | Yes | as stated |
+| 22 screens, 30 recipes, 80 ingredients, 10 migrations | PLATE | Counted at `10fc704` | `plate` | High | Yes | as stated |
+| Not released; Expo Go; native testing ahead; Discover and artwork are placeholders | PLATE | `README.md`; no bundle ID, EAS, or TestFlight configuration | `plate` | High | Yes | "Current state" |
+| www.velocityfunds.io remains online with the launch-era offer | velocityfunds.io site | HTTP 200 on 2026-11-05; `/checkout` returns 404 | live check | High | Yes | "still showing the launch-era offer" |
 | Marketing site: 60 commits, 100% Jefrey, 10,797 LOC, 85 files | velocityfunds.io site | `git log`, `wc -l` | velocityfunds.io-V2 | High | Yes | as stated |
 | GSAP + ScrollTrigger + lazy three.js five-act homepage | velocityfunds.io site | package.json; Act components; `ssr:false` dynamic imports | velocityfunds.io-V2 | High | Yes | as stated |
 | Server-side lead API → platform CRM with service token | velocityfunds.io site | `src/app/api/lead/route.ts` (267 LOC) → `/api/marketing/lead`; receiving end verified in VF-Client-Dashboard | both repos | High | Yes | as stated |
@@ -86,7 +93,7 @@ the site itself still omits it.
 | VELOBOT: Discord gateway + FastAPI webhook receiver on one asyncio loop | VELOBOT | `ARCHITECTURE.md` + `web/server.py`, `bot.py`; 2,547 LOC, 21 commits, 100% Jefrey; Railway config | VELOBOT | High | Yes | as stated, framed as community ops automation |
 | Waitlist edge API: Turnstile, IP-hash rate limiting, dedupe, UTM attribution | Velocity waitlist | `functions/api/waitlist.js` (239 LOC), `d1/waitlist.sql` (16-col schema) | waitlist_velocityfunds | High | Yes | as stated |
 | 86 registered platform users during the operating period | Velocity Platform | Admin Users screen census capture, 2026-08-04 22:40 ET; see the verification record below | VF-Client-Dashboard + production admin console | High | Yes | "86 registered platform users" / at-a-glance "Registered users: 86 during the operating period" |
-| Experience & education entries | — | Official `Jefrey_Peralta_Resume.pdf` (superseded; see repositioning note) + repo evidence | resume PDF | Medium-High | Yes | WGU B.S./M.S. CS pathway stated as currently enrolled, January 2026 – Present (corrected directly by Jefrey, 2026-08-16; earlier "begins September 2026" framing is obsolete) |
+| Experience, skills, education | — | `Jefrey_Peralta_Master_Resume.pdf`, supplied 2026-11-06 | resume PDF | Medium-High | Yes | Titles and dates as on the resume |
 | Salesforce CRM work at Leverage Companies | Experience | resume v4 + older html-resume | resume | Medium | Yes | qualitative only |
 | Contact: email, LinkedIn, location | — | user account email; html-resume Contact page; resume draft | html-resume `public/Contact me.html` | High | Yes (phone deliberately omitted) | as stated |
 
@@ -94,22 +101,24 @@ the site itself still omits it.
 
 | Candidate claim | Reason withheld |
 |---|---|
-| ~~"$50K → $500K MRR growth" (Leverage-era CRM outcome)~~ | Originally withheld as unsourced. Now published: it appears in Jefrey's official resume (Jefrey_Peralta_Resume.pdf, 2026-07-28), so the site quotes it with the same "approximately" framing, attributed to the Leverage Companies role. |
+| "$50K to $500K" monthly revenue growth at Leverage Companies | Absent from the master resume, so no longer published. |
+| Nova Resolutions Group flip and wholesale volumes | On the master resume with no supporting evidence. Held back pending confirmation. |
+| "AI-native", "private beta", "running privately" | On the resume, but the repositories do not support them. See the product rows above. |
+| Trading vendor names and protocol detail for RIVYX | No consent to name the vendor, and its guide is confidential. |
+| RIVYX pricing, PLATE retailer prices, ResolveOS production counts and security findings | Commercially sensitive or unreviewed. Never published. |
 | Stripe integration | Dead code/legacy tables only; no dependency. Never claim. |
 | Rise / payout-provider integration | No integration in code — payouts are a manual disbursement workflow with ops batch exports. Described as such. |
-| NMI / PaymentCloud | PaymentCloud is a merchant-account relationship (commercially sensitive); processing code is Authorize.Net. Only Authorize.Net claimed. |
+| Other payment processors | Processing code is Authorize.Net. Only Authorize.Net is claimed. |
 | CI / GitHub Actions on the platform | No `.github/` directory exists in VF-Client-Dashboard. Listed as an honest gap instead. |
 | Anthropic/Claude API usage in the platform | Zero usage in code; AI provider is OpenAI. |
-| MetaTrader / DXtrade / TradeLocker / Rithmic integrations | None exist (Rithmic docs folder ≠ integration). Single vendor: Volumetrica. |
+| Other trading-platform integrations on Velocity | None exist. The platform has a single vendor. |
 | Affiliate commission percentages, payout thresholds/caps, drawdown thresholds, fraud-detection heuristics | Real but commercially sensitive / adversarially useful. Patterns described, numbers withheld. |
-| Customer names, account IDs, vendor contract terms | PII / confidential. Never published; flagged files noted below. |
+| Customer names, account IDs, vendor contract terms | PII or confidential. Never published. |
 | Velocity-CRM as a built system | 195/205 commits belong to the public `arhamkhnz/next-shadcn-admin-dashboard` template author; Jefrey's layer is a 3-day UI prototype on top. Excluded. |
 | worldmonitor | Pure fork, 0 commits by Jefrey. Excluded. |
 | moment.ai | Spec + empty scaffold (44 LOC of TS). Excluded. |
 | html-portfolio / html-resume as projects | App Brewery bootcamp coursework (contains instructor solution files). Excluded from portfolio; kept on GitHub as learning history. |
-| "Velocity Labs" naming | Appears in the resume draft but zero occurrences in any codebase. Site uses "Velocity Funds". |
 | Revenue, MRR, transaction totals, payout dollar totals, conversion or engagement metrics | No verifiable source suitable for publication. Omitted. (The registered-user count is no longer withheld — see the verification record below.) |
-| ARG formal employment title/dates | Not in resume draft; entry framed around the verified tool build (Dec 2025 – Jan 2026 repo activity) without asserting a formal title. |
 
 ## Verification record: registered Velocity users
 
@@ -117,7 +126,7 @@ the site itself still omits it.
 22:40 ET (America/New_York) from the production admin console's Users
 screen ("Total Users: 86"), captured by the platform owner while the
 production database was temporarily restored. Supporting stat cards on the
-same capture: 1 admin account, 15 users linked to the trading platform.
+same capture: 1 admin account.
 
 - **Method.** The admin Users page
   (`apps/web/app/(admin)/admin/users/page.tsx`) computes Total Users as a
@@ -156,8 +165,7 @@ wind-down and the database is paused, so 86 is stable and final.
 
 **Withheld.** Paying-customer, active-trader, funded-trader, purchaser,
 and evaluation-customer counts remain unpublished: they are separately
-definable and were not separately verified. The "15 linked to platform"
-stat is recorded here but not published.
+definable and were not separately verified.
 
 **Historical claim.** "120+ users" (GitHub profile) and "more than 900
 commits" era claims predate this verification and are not supported;
@@ -167,10 +175,10 @@ the GitHub profile correction remains a manual follow-up.
 Velocity case study (at-a-glance fact and outcome section), always framed
 as registrations during the operating period, never as customers.
 
-## Known sensitive files (never quote/screenshot)
+## Sensitive sources (never quote or screenshot)
 
-- `VF-Client-Dashboard/scripts/forensics/inspect-gabriel-platform.mjs` — real customer name + email in header comment
-- `VF-Client-Dashboard/scripts/forensics/pnl-discrepancy-VF-STR-50K-44740880.mjs` — real production account ID in filename
-- `VF-Client-Dashboard/Docs/` — vendor contact email, raw UUIDs, gitignored vendor contract references
-- `VF-Client-Dashboard/lib/affiliates/tiers.ts`, `lib/payouts/{caps,floor,cooldown}.ts`, `lib/revenue/fees.ts` — commercial terms
-- `VF-Client-Dashboard/lib/risk/detectors/*` — abuse-detection heuristics
+Forensics scripts and audit notes that reference real customers, production
+accounts, vendor contacts, or contract terms; commercial terms such as
+affiliate tiers, payout caps, floors, cooldowns, and fees; and abuse-detection
+heuristics. These stay in private repositories, and this public ledger
+describes them only by category.

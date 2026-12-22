@@ -8,8 +8,8 @@ every repository owned by `TheRealTradeX`.
 > historical record of the original rebuild; the ten-phase overhaul since
 > then supersedes several details below. Resolved follow-ups: the official
 > `resume.pdf` is committed under `public/`; the canonical URL is
-> `https://jefrey-peralta.vercel.app` (the `jefreyperalta.dev` placeholder
-> was never registered); sanitized product screenshots now ship across the
+> `https://jefrey-peralta.vercel.app` (`jefreyperalta.dev` was attached to
+> production later; see the README); sanitized product screenshots now ship across the
 > homepage and all three case studies (see
 > `docs/visual-assets-manifest.md`). Superseded details: single-key
 > shortcuts (`W`) were removed from the command palette, which is now a
@@ -35,7 +35,7 @@ every repository owned by `TheRealTradeX`.
 | Repo | Verdict |
 |---|---|
 | VF-Client-Dashboard | **Flagship.** 878 commits, 100% Jefrey, launched 2026-05-04. Case study. |
-| ARG-Collectors-Hub (ResolveOS) | **Featured.** 33 commits, 100% Jefrey, real internal tool. Case study. |
+| ResolveOS | **Featured.** 33 commits, 100% Jefrey, real internal tool. Case study. |
 | velocityfunds.io-V2 | **Featured.** 60 commits, 100% Jefrey, live in production. Case study. |
 | VELOBOT | Systems-shipped entry (community ops automation, honest framing). |
 | waitlist_velocityfunds | Systems-shipped entry (edge API). |

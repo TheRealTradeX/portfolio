@@ -1,60 +1,97 @@
 # Visual Assets Manifest
 
-Every committed product visual, its provenance, and its sanitization
-record. Raw captures live outside the repository and are never
-committed; every image below was produced by a local-only processing
-pipeline (headless-Chromium canvas: patch, crop, downscale to WebP)
-and manually reviewed at full resolution before commit. See
-docs/visual-assets-plan.md for the approved usage and sanitization
-rules.
+Every committed product visual and where it came from. Raw captures stay
+outside the repository. Every image was reviewed by eye at full size before
+commit, and the page text of each capture was scanned for restricted names.
 
-Disclosure labels: **Synthetic data** = visible values and identities
-are fictional replacements. **Anonymized data** = a real capture with
-identifying details masked or replaced. No label = a public marketing
-capture or the author's own account data with nothing sensitive
+Data labels: **Fictional** means the application rendered data invented for
+the capture. **Synthetic** means a real capture with its values and identities
+replaced. **Anonymized** means a real capture with identifying details masked.
+**None** means a public capture or the author's own data with nothing sensitive
 visible.
-
-## Velocity Platform (`public/work/velocity/`)
-
-| File | Size | Dimensions | Source | Sanitization | Status | Used in |
-|---|---|---|---|---|---|---|
-| `command-center.webp` | 44 KB | 1600×775 | Admin capture | All KPIs, charts, ops brief, pulse values, and the accounts table replaced with a coherent fictional story; partial bottom row cropped | Synthetic data | Homepage showcase; Velocity case study (Product) |
-| `trader-dashboard.webp` | 42 KB | 1600×797 | Author's own trader account | One account identifier replaced | Anonymized data | Velocity case study (Product) |
-| `account-detail.webp` | 41 KB | 1600×795 | Author's own trader account | One account UUID fragment replaced | Anonymized data | Velocity case study (Product) |
-| `retention-intelligence.webp` | 46 KB | 1600×790 | Admin capture | Eleven customer names and emails plus nine sidebar names replaced with fictional people (author's own rows retained) | Synthetic data | Velocity case study (Systems) |
-| `email-hub.webp` | 53 KB | 1600×801 | Admin capture | Fifteen recipient addresses replaced with example.com addresses; two account IDs in subjects replaced | Synthetic data | Velocity case study (Systems) |
-| `trading-rules.webp` | 41 KB | 1600×787 | Admin capture | Four rule IDs and three vendor group IDs replaced; drawdown amount replaced per the evidence ledger's withheld-numbers rule | Anonymized data | Velocity case study (Systems) |
-| `velocity-intelligence.webp` | 75 KB | 1600×792 | Author's own account analysis | None required | None | Velocity case study (Supporting detail) |
-| `vi-pulse.webp` | 42 KB | 1600×787 | Author's own account analysis | None required | None | Velocity case study (Supporting detail) |
 
 ## ResolveOS (`public/work/resolveos/`)
 
-| File | Size | Dimensions | Source | Sanitization | Status | Used in |
-|---|---|---|---|---|---|---|
-| `dashboard-overview.webp` | 25 KB | 1600×798 | Operator capture | Book-level aggregates (expected cash-in, at-risk, projection rows) replaced with coherent fictional values | Synthetic data | ResolveOS case study (Product) |
-| `accounts-overview.webp` | 75 KB | 1600×770 | Operator capture | Twenty-two merchant and funder names replaced with fictional entities; a case number replaced; partial bottom row cropped | Synthetic data | ResolveOS case study (Product) |
-| `opportunity-pipeline.webp` | 33 KB | 1600×792 | Operator capture | Fifteen card merchant and funder names replaced with fictional entities (consistent with the accounts view) | Synthetic data | Homepage showcase; ResolveOS case study (Product) |
-| `payments-overview.webp` | 75 KB | 1600×792 | Operator capture | Twenty-one card merchant and funder names, a case-number note, and a real payment-schedule note replaced | Synthetic data | ResolveOS case study (Product) |
+The real staging build at commit `5e2d5cb`, served locally against a synthetic
+backend, so no hosted environment or customer data was involved. Organization,
+people, businesses, clients, amounts, and priority ranges are all invented.
+Captured at 1440 by 960 at 2x, and phones at 393 by 852 at 3x. The model layer
+is unconfigured, so nothing on these screens was written by a model.
+
+| File | Dimensions | Data | Used in |
+|---|---|---|---|
+| `command-center.webp` | 2880×1920 | Fictional | Homepage, work index, case-study hero |
+| `home.webp` | 2880×1920 | Fictional | Case study |
+| `phone-home.webp` | 1179×2556 | Fictional | Homepage and index on phones, case study |
+| `account-workspace.webp` | 2880×1920 | Fictional | Case study |
+| `offer-desk.webp` | 2880×1920 | Fictional | Case study |
+| `phone-portal.webp` | 1179×2556 | Fictional | Case study |
+| `reports.webp` | 2880×1920 | Fictional | Case study |
+| `ledger.webp` | 2880×1920 | Fictional, processor and bank feed simulated | Case study |
+| `ask.webp` | 2880×1426 | Fictional, answer from the product's deterministic logic | Homepage, case study |
+
+## RIVYX (`public/work/rivyx/`)
+
+The real application at commit `de586c9`, run locally on an isolated stack with
+the repository's fabricated Northwind Futures seed. The seed's dates were moved
+seven weeks and the application clock set to match, so charts and risk tiers
+show a coherent scenario. The demo firm's trading destination uses a neutral
+label. Captured at 1440 by 960 at 2x, and phones at 393 by 852 at 3x.
+
+| File | Dimensions | Data | Used in |
+|---|---|---|---|
+| `account-risk.webp` | 2880×1920 | Fictional | Homepage, work index, case-study hero |
+| `trader-dashboard.webp` | 2880×1920 | Fictional | Case study |
+| `phone-dashboard.webp` | 1179×2556 | Fictional | Homepage and index on phones, case study |
+| `account-detail.webp` | 2880×1920 | Fictional | Case study |
+| `trader-payouts.webp` | 2880×1920 | Fictional | Case study |
+| `admin-payouts.webp` | 2880×1920 | Fictional | Case study |
+| `diagnostics.webp` | 2880×1040 | Fictional, cropped to the firm snapshot and metering table | Case study |
+
+## PLATE (`public/work/plate/`)
+
+The app's Expo web export at commit `10fc704`, at 393 by 852 at 3x, with a
+fictional household and a fictional store on the app's synthetic development
+price table. No retailer data appears. Web builds use opaque fallbacks, so
+native liquid-glass materials are not shown.
+
+| File | Dimensions | Data | Used in |
+|---|---|---|---|
+| `welcome.webp` | 1179×2556 | None | Homepage, work index, case study |
+| `plan.webp` | 1179×2556 | Fictional | Homepage, work index, case study |
+| `recipe.webp` | 1179×2556 | Fictional | Homepage, work index, case study |
+| `grocery.webp` | 1179×2556 | Fictional | Homepage, case study |
+| `household.webp` | 1179×2556 | Fictional | Case study |
+| `your-week.webp` | 1179×2556 | Fictional | Case study |
+| `ready.webp` | 1179×2556 | Fictional | Case study |
+| `plan-meals.webp` | 1179×2556 | Fictional | Case study |
+
+## Velocity Platform (`public/work/velocity/`)
+
+Captured before the production database was paused, so these cannot be retaken.
+
+| File | Dimensions | Data | Used in |
+|---|---|---|---|
+| `command-center.webp` | 1600×775 | Synthetic | Homepage, work index, case-study hero |
+| `trader-dashboard.webp` | 1600×797 | Anonymized, the author's account | Case study |
+| `account-detail.webp` | 1600×795 | Anonymized, the author's account | Case study |
+| `retention-intelligence.webp` | 1600×790 | Synthetic | Case study |
+| `velocity-intelligence.webp` | 1600×792 | None, the author's account | Homepage, case study |
+| `vi-pulse.webp` | 1600×787 | None, the author's account | Case study |
 
 ## velocityfunds.io (`public/work/velocityfunds-site/`)
 
-| File | Size | Dimensions | Source | Sanitization | Status | Used in |
-|---|---|---|---|---|---|---|
-| `homepage-overview.webp` | 76 KB | 1600×1000 | Live public site capture | Dated promo banner removed before capture; first-party consent prompt intentionally retained | None (public site) | Homepage showcase; velocityfunds.io case study |
-| `product-story.webp` | 83 KB | 1600×1000 | Live public site capture, mid-scroll | Promo banner and consent dialog removed before capture | None (public site) | velocityfunds.io case study (Decisions) |
-| `mobile-experience.webp` | 70 KB | 780×1650 | Live public site, iPhone-sized viewport (retaken 2026-08-16 with the WebGL background rendered) | Promo banner and consent dialog removed via DOM before capture; nav retained | None (public site) | velocityfunds.io case study |
+| File | Dimensions | Data | Used in |
+|---|---|---|---|
+| `homepage-overview.webp` | 1600×1000 | None, public site | Case study |
+| `product-story.webp` | 1600×1000 | None, public site | Case study |
+| `mobile-experience.webp` | 780×1650 | None, public site | Case study |
 
-## Deliberately omitted captures
+## Retired
 
-- **Users screen**: the visible total does not support any public
-  outcome metric and user counts are withheld by the evidence ledger.
-- **Analytics screen**: a mostly empty reporting period; the Command
-  Center communicates operating scope better.
-- **DeepChart screen**: shows an embedded third-party trading
-  interface; excluded rather than risk implying it was designed here.
-- **Affiliate detail and Promotions screens**: not in the approved
-  usage map and dense with commercial codes.
+The original ResolveOS captures are no longer used. The Velocity Email Hub and
+Trading Rules captures were retired because they showed tooling more than
+product.
 
-Alt text and captions live at the point of use (`src/data/projects.ts`
-and the case-study pages). `src/data/content.test.ts` enforces that
-every referenced visual exists with dimensions and real alt text.
+Alt text and captions live at the point of use. `src/data/content.test.ts`
+checks that every project image exists with dimensions and real alt text.
