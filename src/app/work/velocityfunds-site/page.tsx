@@ -6,14 +6,15 @@ import {
   Shot,
   ShotWithPhone,
 } from "@/components/product";
+import { VelocityWebsite } from "@/components/ProjectEntry";
 import type { VisualAsset } from "@/types/content";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "The public launch site for Velocity Funds, with a scroll-driven product story, CRM-connected lead capture, and consent-gated analytics.";
+  "The archived 2026 launch site for Velocity Funds’ retail futures evaluations, with CRM-connected lead capture and consent-gated analytics.";
 
 export const metadata = pageMetadata({
-  title: "velocityfunds.io",
+  title: "Velocity Funds launch site",
   description,
   path: "/work/velocityfunds-site",
 });
@@ -41,10 +42,10 @@ const images = {
 
 export default function VelocitySiteCaseStudy() {
   return (
-    <CaseStudy next={{ href: "/work/velocity", name: "Velocity Platform" }}>
+    <CaseStudy next={{ href: "/work/velocity", name: "Velocity Funds" }}>
       <Intro
         title="Velocity Funds launch site"
-        lede="The public launch site for Velocity Funds. It explained a complicated financial product, captured leads, and connected acquisition to the operating platform."
+        lede="The original public website for Velocity Funds’ retail futures evaluation business. I designed and built the product narrative, lead capture system and integration with the production platform."
         facts={[
           { label: "Role", value: "Product design and full-stack implementation" },
           { label: "Built", value: "March to July 2026" },
@@ -54,19 +55,7 @@ export default function VelocitySiteCaseStudy() {
           },
           {
             label: "State",
-            value: (
-              <>
-                Archived design. Current firm site at{" "}
-                <a
-                  href="https://velocityfunds.io"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link"
-                >
-                  velocityfunds.io
-                </a>
-              </>
-            ),
+            value: <>Archived design. <VelocityWebsite /></>,
           },
         ]}
       />
@@ -125,10 +114,11 @@ export default function VelocitySiteCaseStudy() {
 
       <Section id="state" title="Current state">
         <p>
-          The site carried the public launch and fed leads directly into the
-          operating platform. The evaluation business it marketed was wound
-          down in July 2026, and the domain now hosts the firm’s research site.
-          The source and connected systems are private.
+          The site supported the original evaluation business until its
+          wind-down in July 2026. Following the firm’s transition into private
+          quantitative trading and research, velocityfunds.io became the official
+          website of VELOCITY. The screenshots here document the original launch
+          experience.
         </p>
       </Section>
     </CaseStudy>

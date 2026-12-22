@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import config from "../../next.config";
-import { projects } from "./projects";
+import { core, projects, velocity } from "./projects";
 
 /**
  * Publication rules enforced against the source of every page. These encode
@@ -105,10 +105,12 @@ describe("product status", () => {
   });
 
   it("states the limits of research and synthetic execution", () => {
-    const core = page("work/core");
-    expect(core).toContain("retained synthetic inputs");
-    expect(core).toContain("no live order path");
-    expect(core).toContain("statistical validation remain pending");
+    const study = page("work/core");
+    expect(core.state).toContain("Live orders are unavailable.");
+    expect(study).toContain("Replay on genuine tick data is disabled.");
+    expect(study).toContain("retained synthetic inputs");
+    expect(study).toContain("no live order path");
+    expect(study).toContain("statistical validation remain pending");
     expect(matches(/Quantitative Developer|proven alpha|profitable strategy/i)).toEqual([]);
   });
 
@@ -122,7 +124,16 @@ describe("product status", () => {
     expect(page("work/plate")).toMatch(/has not been released/);
   });
 
-  it("Velocity keeps launch, operation, and end of access as separate events", () => {
+  it("distinguishes the former retail platform from VELOCITY’s research", () => {
+    expect(velocity.summary).toContain("retail-facing proprietary trading firm offering futures evaluations");
+    expect(velocity.transition).toContain("as VELOCITY");
+    expect(core.summary).toContain("VELOCITY, a private proprietary quantitative trading firm");
+    expect(page("about")).toContain("VELOCITY’s proprietary quantitative research infrastructure");
+    expect(page("work/velocityfunds-site")).toContain("Archived design");
+    expect(page("work/rivyx")).toContain("the Velocity Funds platform");
+  });
+
+  it("Velocity Funds keeps launch, operation, and end of access as separate events", () => {
     const study = page("work/velocity");
     expect(study).toContain("May 4, 2026");
     expect(study).toContain("July 2026");

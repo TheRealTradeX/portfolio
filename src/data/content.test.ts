@@ -34,6 +34,7 @@ describe("portfolio", () => {
     expect(siteConfig.links.github).toMatch(/^https:\/\/github\.com\//);
     expect(siteConfig.links.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\//);
     expect(siteConfig.url).toMatch(/^https:\/\//);
+    expect(siteConfig.links.velocity).toBe("https://velocityfunds.io");
     expect(siteConfig.links.resume).toBe("/resume.pdf");
     expect(readFileSync("public/resume.pdf").toString("ascii", 0, 5)).toBe("%PDF-");
   });

@@ -1,10 +1,11 @@
 import { CaseStudy, Intro, Note, Section, StateTable } from "@/components/product";
 import { CoreResearchFigure } from "@/components/CoreResearchFigure";
+import { VelocityWebsite } from "@/components/ProjectEntry";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "CORE · Quantitative research infrastructure",
-  description: "Building a research workstation for historical market data, versioned experiments, chronological backtesting and synthetic replay.",
+  description: "CORE is VELOCITY’s proprietary quantitative research infrastructure, in development for historical market data, reproducible backtests and synthetic replay.",
   path: "/work/core",
 });
 
@@ -13,10 +14,13 @@ export default function CoreCaseStudy() {
     <CaseStudy next={{ href: "/work/velocity", name: "Velocity Funds" }}>
       <Intro
         title="CORE"
-        lede="When I reopen a backtest, I want to know exactly which observations were available, which assumptions I used and what changed between runs. I’m building CORE around those questions."
+        lede="I’m building CORE to support VELOCITY’s transition into quantitative research and proprietary trading. When I reopen a backtest, I want to know exactly which observations were available, which assumptions I used and what changed between runs."
         facts={[
           { label: "Role", value: "Founder and software engineer" },
-          { label: "Project", value: "Velocity’s research workstation" },
+          {
+            label: "Project",
+            value: <>Quantitative research infrastructure for <VelocityWebsite inline /></>,
+          },
           { label: "Built with", value: "Python, FastAPI, TypeScript, Next.js and SQLite" },
           { label: "State", value: "Active research and development. Live orders are unavailable." },
         ]}
@@ -71,10 +75,15 @@ export default function CoreCaseStudy() {
       </Section>
 
       <Section id="state" title="Current scope">
+        <p>
+          CORE is being developed for internal research at VELOCITY. My current
+          focus is making historical studies reproducible and simulation behavior
+          inspectable before introducing additional trading integrations.
+        </p>
         <StateTable rows={[
           { label: "Implemented", detail: "Historical data validation, experiment versioning and chronological studies with costs." },
           { label: "Synthetic simulation", detail: "Single-contract historical runs and interactive replay on retained synthetic inputs." },
-          { label: "Restricted access", detail: "Genuine historical data requires eligibility checks and separate approval for replay." },
+          { label: "Restricted access", detail: "Historical data selection requires eligibility checks and separate approval. Replay on genuine tick data is disabled." },
           { label: "Future work", detail: "Paper connectivity and statistical validation remain pending. CORE has no live order path." },
         ]} />
       </Section>

@@ -132,13 +132,30 @@ historical acquisition acceptance record and synthetic execution decision.
 The diagram describes documented inputs and outputs. Sheet and trace counts
 are illustrative. Historical data validation and versioned studies are
 implemented. Simulated orders and replay use retained synthetic inputs.
-Genuine replay requires separate approval and eligibility. Paper connectivity
+Genuine historical data selection requires separate approval and eligibility.
+Replay on genuine tick data is disabled. Paper connectivity
 and statistical validation are pending. Live order transmission is unavailable.
 
 The owner confirmed current computer science study at WGU, founder status
 and quantitative development as a career goal. Professional history uses
 verified titles. Ongoing roles without current end-date evidence show start
 dates only. The public PDF remains frozen pending separate confirmation.
+
+## Velocity Funds and VELOCITY
+
+The owner confirmed that Velocity Funds originally offered futures evaluations
+to retail traders. The platform launched May 4, 2026, operated through July
+and closed public access in August. Registrations and engineering metrics
+refer to that historical platform. The firm subsequently pivoted to VELOCITY,
+a private proprietary quantitative trading firm. Velocity Labs remains the
+software company.
+
+The [official firm website](https://velocityfunds.io) and its
+[technology page](https://velocityfunds.io/technology) describe the current
+direction and CORE’s development status. The CORE main README confirms
+synthetic replay and the absence of live order transmission. The portfolio
+describes research infrastructure in development without claiming live
+algorithmic trading.
 
 ## Sensitive sources (never quote or screenshot)
 

@@ -18,6 +18,7 @@ export const siteConfig = {
   links: {
     github: "https://github.com/TheRealTradeX",
     linkedin: "https://www.linkedin.com/in/jefrey-peralta-203719139/",
+    velocity: "https://velocityfunds.io",
     resume: "/resume.pdf",
   },
 } as const;

@@ -3,14 +3,15 @@ import type { Project } from "@/types/content";
 export const core = {
   slug: "core",
   name: "CORE",
-  summary: "I’m building a research workstation for Velocity. It records where historical data came from, versions each experiment and preserves the inputs behind a backtest.",
+  summary: "I’m building CORE, the research infrastructure for VELOCITY, a private proprietary quantitative trading firm. It preserves the data, assumptions and configuration behind each backtest so experiments can be reproduced and reviewed.",
   state: "In development. Replay uses synthetic inputs. Live orders are unavailable.",
 };
 
 export const velocity = {
   slug: "velocity",
   name: "Velocity Funds",
-  summary: "I built and operated the platform for a futures evaluation business. I connected checkout, account provisioning, realtime market data and payout review across a web application and background services.",
+  summary: "Velocity Funds began as a retail-facing proprietary trading firm offering futures evaluations. I built and operated its production platform, connecting payments, account provisioning, real-time market data and payout review.",
+  transition: "The firm later pivoted to quantitative research and proprietary trading as VELOCITY.",
   state: "Operated May to July 2026. Public access ended in August.",
 };
 
@@ -38,7 +39,7 @@ export const supportingProjects: Project[] = [
 export const launchSite = {
   slug: "velocityfunds-site",
   name: "Velocity Funds launch site",
-  summary: "The archived product story and lead capture system for the 2026 evaluation platform.",
+  summary: "The original 2026 website and lead capture system for Velocity Funds’ retail futures evaluations.",
   state: "Historical marketing site",
 };
 

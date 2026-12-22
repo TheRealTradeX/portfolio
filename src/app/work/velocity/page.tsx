@@ -7,11 +7,12 @@ import {
   Shot,
   ShotPair,
 } from "@/components/product";
+import { VelocityWebsite } from "@/components/ProjectEntry";
 import type { VisualAsset } from "@/types/content";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "The former futures evaluation platform that connected checkout, trader accounts, live market data, risk rules, payouts, and the back office.";
+  "How I built and operated Velocity Funds’ retail futures evaluation platform before the firm pivoted to private quantitative research and trading as VELOCITY.";
 
 export const metadata = pageMetadata({
   title: "Velocity Funds",
@@ -64,7 +65,7 @@ export default function VelocityCaseStudy() {
     <CaseStudy next={{ href: "/work/rivyx", name: "RIVYX" }}>
       <Intro
         title="Velocity Funds"
-        lede="The production platform behind a futures evaluation firm. It ran signup, checkout, trader accounts, live market data, risk rules, payouts, and the back office as one system."
+        lede="Velocity Funds began as a retail-facing proprietary trading firm offering futures evaluations. I designed, built and operated the production platform that connected signup, payments, trader accounts, live market data, risk controls and payouts."
         facts={[
           { label: "Role", value: "Founder, system architect, and sole engineer" },
           {
@@ -278,17 +279,22 @@ export default function VelocityCaseStudy() {
         </Note>
       </Section>
 
-      <Section id="state" title="Current state">
+      <Section id="state" title="Operating history and transition">
         <p>
-          Velocity launched on May 4, 2026 and ran the firm&apos;s operations
-          through July, with 86 registered platform users, real purchases,
-          evaluations on live market data, payout reviews, and support all
-          going through one platform.
+          Velocity Funds launched on May 4, 2026. Through July 2026, the
+          platform supported 86 registered users, real purchases, evaluations
+          on live market data, payout reviews and customer support.
         </p>
         <p>
-          The evaluation business was wound down in July 2026 and public access ended in
-          August 2026. The wind-down ran through the platform&apos;s own
-          lifecycle machinery, with new purchases disabled cleanly.
+          I wound down the retail evaluation business in July 2026, disabling
+          new purchases through the platform’s existing account lifecycle
+          controls. Public access ended in August 2026.
+        </p>
+        <p>
+          The firm subsequently pivoted to VELOCITY, a private proprietary
+          quantitative trading firm. My engineering focus shifted from operating
+          a customer-facing trading platform to developing CORE, the infrastructure
+          for historical market data, reproducible research, backtesting and simulation.
         </p>
         <p>
           Looking back, I would add CI with the tests as a merge gate, extend
@@ -297,9 +303,11 @@ export default function VelocityCaseStudy() {
           which is what the launch-day incident called for. RIVYX and ResolveOS
           both start from that list.
         </p>
-        <p>
-          <a className="link" href="/work/velocityfunds-site">See the original launch site and CRM integration</a>
-        </p>
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
+          <a className="link" href="/work/core">Read the CORE case study <span aria-hidden="true">→</span></a>
+          <VelocityWebsite />
+          <a className="link" href="/work/velocityfunds-site">See the original launch site and CRM integration <span aria-hidden="true">→</span></a>
+        </div>
       </Section>
     </CaseStudy>
   );

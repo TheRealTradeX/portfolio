@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VelocityWebsite } from "@/components/ProjectEntry";
 import { ProfessionalBackground } from "@/components/ProfessionalBackground";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -23,8 +24,9 @@ export default function AboutPage() {
           <div>
             <p>I’m Jefrey Peralta, a software engineer and the founder of Velocity Labs in New Jersey.</p>
             <p>I came to software through operations. I built Salesforce workflows for an acquisitions team and transaction dashboards for a real estate business. The hardest questions usually came down to who could change a record and how someone else could verify it.</p>
-            <p>At <Link className="link" href="/work/velocity">Velocity Funds</Link>, those questions applied to payments, account balances and payouts. As the sole engineer, I ran the services and handled the incidents myself.</p>
-            <p>Now I’m building <Link className="link" href="/work/core">CORE</Link>, the research workstation for Velocity’s proprietary trading work. I’m interested in what makes an experiment reproducible, especially when market data arrives late or contains gaps.</p>
+            <p>I founded <Link className="link" href="/work/velocity">Velocity Funds</Link> as a retail-facing proprietary trading firm offering futures evaluations. As its sole engineer, I built and operated the systems behind payments, trader accounts, market data, risk controls and payouts. I also handled production incidents myself.</p>
+            <p>After winding down the evaluation business in 2026, I repositioned the firm as <VelocityWebsite inline />, a private proprietary quantitative trading firm focused on research and systematic trading technology.</p>
+            <p>I’m now developing <Link className="link" href="/work/core">CORE</Link>, VELOCITY’s proprietary quantitative research infrastructure. I’m particularly interested in what makes an experiment reproducible, how market data quality affects a result and how to distinguish a promising idea from one that survives rigorous testing.</p>
           </div>
         </header>
         <ProfessionalBackground about />

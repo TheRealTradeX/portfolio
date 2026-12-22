@@ -1,8 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { core, launchSite, supportingProjects, velocity } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 import type { Project } from "@/types/content";
 import styles from "./Portfolio.module.css";
+
+export function VelocityWebsite({ inline = false }: { inline?: boolean }) {
+  return (
+    <a
+      className="link"
+      href={siteConfig.links.velocity}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {inline ? "VELOCITY" : "Official VELOCITY website"}<span aria-hidden="true">&nbsp;↗</span>
+      <span className="sr-only">{inline ? " official website" : ""} (opens in a new tab)</span>
+    </a>
+  );
+}
 
 function ProjectEntry({ project }: { project: Project }) {
   return (
@@ -24,7 +39,10 @@ export function SelectedWork({ index = false }: { index?: boolean }) {
         <div>
           <h2>{core.name}</h2>
           <p>{core.summary}</p>
-          <Link className={styles.read} href="/work/core">Explore the workstation <span aria-hidden="true">→</span></Link>
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[15px]">
+            <Link className={styles.read} href="/work/core">Explore the workstation <span aria-hidden="true">→</span></Link>
+            <VelocityWebsite />
+          </div>
         </div>
         <dl>
           <div><dt>Market data</dt><dd>Source records and coverage checks for historical observations.</dd></div>
@@ -36,6 +54,7 @@ export function SelectedWork({ index = false }: { index?: boolean }) {
         <div>
           <h2>{velocity.name}</h2>
           <p>{velocity.summary}</p>
+          <p>{velocity.transition}</p>
           <p className={styles.state}>{velocity.state}</p>
           <dl className={styles.numbers}>
             <div><dt>Registrations during operation</dt><dd>86</dd></div>

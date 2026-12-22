@@ -92,14 +92,14 @@ export default function RivyxCaseStudy() {
           steps touches money, and they all have to agree on what is true.
         </p>
         <p>
-          Running Velocity showed me how much of that work is common to every
+          Operating Velocity Funds showed me how much of that work is common to every
           firm, and how much risk sits in the gaps between vendors.
         </p>
       </Section>
 
       <Section id="built" title="What I built">
         <p>
-          RIVYX takes the payment, risk, and payout systems I ran at Velocity
+          RIVYX takes the payment, risk, and payout systems I ran at Velocity Funds
           and rebuilds them as a product other firms can deploy. The trader
           portal covers accounts, objectives, and payouts. The firm console
           covers traders, orders, payouts, risk, and an append-only activity
@@ -163,7 +163,7 @@ export default function RivyxCaseStudy() {
             A provisioning request returns as automated or manual, and the
             caller cannot treat either as complete. Only the platform reading
             the engine&apos;s own view confirms an account. That rule is
-            carried over from operating Velocity.
+            carried over from operating Velocity Funds.
           </p>
         </Note>
         <Note title="Usage that can be recomputed">
@@ -192,7 +192,7 @@ export default function RivyxCaseStudy() {
       <Section id="challenges" title="Challenges">
         <Note title="Turning one firm's system into a product">
           <p>
-            The first code came from Velocity, and each ported commit records
+            The first code came from the Velocity Funds platform, and each ported commit records
             where it came from. Firm-specific branding then had to come out of
             the code, and the brand gate now fails CI if it returns.
           </p>
