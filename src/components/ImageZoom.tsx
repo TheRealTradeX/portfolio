@@ -35,7 +35,12 @@ export function ImageZoom() {
       ref={dialog}
       aria-label="Full-size screenshot"
       className="zoom-dialog"
-      onClose={() => trigger.current?.focus({ preventScroll: true })}
+      onClose={() => {
+        // The browser normally restores focus before this queued event fires.
+        if (document.activeElement === document.body) {
+          trigger.current?.focus({ preventScroll: true });
+        }
+      }}
       onClick={() => dialog.current?.close()}
     >
       <button

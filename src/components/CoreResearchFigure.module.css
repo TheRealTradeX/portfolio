@@ -60,6 +60,10 @@
   .lane li::before { content: ""; width: 6px; height: 6px; border: 1px solid; border-radius: 50%; }
   .lane li + li::after { content: ""; position: absolute; left: 2.5px; bottom: calc(50% + 3px); height: 20px; border-left: 1px solid; }
 }
+@media (max-width: 375px) {
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .controls label { justify-content: center; text-align: center; text-wrap: balance; line-height: 1.25; }
+}
 @media (prefers-reduced-motion: reduce) {
   .lane svg { transition: none; }
 }
