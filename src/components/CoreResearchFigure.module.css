@@ -1,0 +1,65 @@
+.figure {
+  background: linear-gradient(135deg, #191b23, #101218 68%);
+  border: 1px solid #373b49;
+  box-shadow: inset 0 1px #ffffff09, 0 14px 48px #0002;
+  border-radius: 12px;
+  overflow: hidden;
+  align-self: center;
+  min-width: 0;
+}
+.figure figcaption {
+  padding: 22px 5% 8px;
+  font-size: clamp(18px, 1.55vw, 23px);
+  letter-spacing: -.03em;
+  font-weight: 500;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding: 0 5%;
+}
+.controls label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 44px;
+  font-size: 14px;
+  color: #b6bdcb;
+  border-bottom: 2px solid transparent;
+}
+.controls input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.controls label:has(:checked) { color: var(--text); border-color: var(--accent); }
+.controls label:has(:focus-visible) { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.controls label:hover { color: var(--accent); }
+.lane {
+  color: #c2adff;
+  padding: 1.5% 3% 3%;
+  background: radial-gradient(ellipse at center, #8572db10, transparent 65%),
+    radial-gradient(#9a9bc029 .8px, transparent .9px) center / 16px 16px;
+  border-top: 1px solid #333645;
+}
+.lane[data-path="replay"] { color: #a4c7de; }
+.lane svg { width: 100%; transition: opacity .16s; }
+.lane ol {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  text-align: center;
+  font: 400 clamp(13px, .92vw, 15px)/1.45 var(--geist-mono), monospace;
+}
+.figure:has([value="history"]:checked) [data-path="replay"] svg,
+.figure:has([value="replay"]:checked) [data-path="history"] svg { opacity: .32; }
+@media (max-width: 600px) {
+  .controls { gap: 0 14px; }
+  .controls label { font-size: 13px; }
+  .lane { padding: 12px 5% 18px; }
+  .lane svg { margin-bottom: 8px; }
+  .lane ol { display: block; text-align: left; padding-left: 9px; }
+  .lane li { display: flex; align-items: center; gap: 14px; position: relative; min-height: 26px; }
+  .lane li::before { content: ""; width: 6px; height: 6px; border: 1px solid; border-radius: 50%; }
+  .lane li + li::after { content: ""; position: absolute; left: 2.5px; bottom: calc(50% + 3px); height: 20px; border-left: 1px solid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lane svg { transition: none; }
+}
