@@ -19,9 +19,7 @@ status differently, the site follows this ledger.
 **Confidence scale:** High = measured directly from files/history · Medium =
 stated in Jefrey's own docs and consistent with code · Low = unverifiable.
 
-**Resume source.** `public/resume.pdf` is a document supplied directly by
-Jefrey and is never generated. The phone number appears in the PDF only; the
-site itself omits it.
+**Resume source.** The public PDF is the frozen August version. The November master is separate.
 
 ## Published claims
 
@@ -83,7 +81,7 @@ site itself omits it.
 | One stored inventory number, the rest derived | PLATE | `docs/inventory.md` | `plate` | High | Yes | as stated |
 | 22 screens, 30 recipes, 80 ingredients, 10 migrations | PLATE | Counted at `10fc704` | `plate` | High | Yes | as stated |
 | Not released; Expo Go; native testing ahead; Discover and artwork are placeholders | PLATE | `README.md`; no bundle ID, EAS, or TestFlight configuration | `plate` | High | Yes | "Current state" |
-| www.velocityfunds.io remains online with the launch-era offer | velocityfunds.io site | HTTP 200 on 2026-11-05; `/checkout` returns 404 | live check | High | Yes | "still showing the launch-era offer" |
+| Historical launch site | velocityfunds.io | Original captures and current company site, December 2026 | public site | High | Yes | Archived evaluation offer |
 | Marketing site: 60 commits, 100% Jefrey, 10,797 LOC, 85 files | velocityfunds.io site | `git log`, `wc -l` | velocityfunds.io-V2 | High | Yes | as stated |
 | GSAP + ScrollTrigger + lazy three.js five-act homepage | velocityfunds.io site | package.json; Act components; `ssr:false` dynamic imports | velocityfunds.io-V2 | High | Yes | as stated |
 | Server-side lead API → platform CRM with service token | velocityfunds.io site | `src/app/api/lead/route.ts` (267 LOC) → `/api/marketing/lead`; receiving end verified in VF-Client-Dashboard | both repos | High | Yes | as stated |
@@ -122,58 +120,25 @@ site itself omits it.
 
 ## Verification record: registered Velocity users
 
-**Verified fact.** 86 registered platform users, verified 2026-08-04 at
-22:40 ET (America/New_York) from the production admin console's Users
-screen ("Total Users: 86"), captured by the platform owner while the
-production database was temporarily restored. Supporting stat cards on the
-same capture: 1 admin account.
+The owner verified 86 registrations from the unfiltered administrative user
+count on August 4, 2026. This counts registrations during the operating
+period, including internal accounts. Active users, paying customers and
+funded traders require separate evidence.
 
-- **Method.** The admin Users page
-  (`apps/web/app/(admin)/admin/users/page.tsx`) computes Total Users as a
-  Supabase `count: "exact"` query on `public.profiles` with no filters —
-  equivalent to `SELECT count(*) FROM public.profiles`. Reading the
-  rendered stat is therefore reading that query's result.
-- **Source counted.** `public.profiles`: exactly one row per authenticated
-  account in `auth.users`, guaranteed by the `on_auth_user_created`
-  trigger (migration `20260505000002_handle_new_user_trigger.sql`).
-- **What qualifies as a registered user.** Any account created through
-  checkout signup, email/password signup, Google OAuth, or admin
-  provisioning. Registration only — not payment, activity, or funding.
-- **Admin/internal accounts.** Included. The capture shows exactly 1
-  admin account (the owner's); the other 85 registrants are external.
-- **Test accounts.** No test-account exclusion was applied; none are
-  identified in the June census documentation, and the count is published
-  as the raw registry total.
-- **Deleted accounts.** Excluded by construction: the schema has no
-  soft-delete on `profiles`; deletion is a hard cascade from
-  `auth.users`, so deleted accounts are not in the count.
-- **Duplicates.** Auth enforces unique emails and `profiles` is keyed 1:1
-  to auth accounts, so no duplicate accounts exist per email. The same
-  person registering under two emails cannot be excluded.
-- **Cross-check.** The committed census artifact
-  `recon-census-prod-2026-06-12T15-06-02-461Z.json`
-  (VF-Client-Dashboard `Docs/Audits/`) measured 68 profiles on
-  2026-06-12; growth to 86 by August is consistent with June–July signups
-  followed by the wind-down.
-- **Direct SQL re-verification attempted 2026-08-05** and blocked: the
-  Supabase production project exists but is paused (project listed by
-  `supabase projects list`; API DNS non-existent; pooler reports tenant
-  not found). The paused database is frozen at this final count.
+## CORE and career direction · December 22, 2026
 
-**Interpretation.** Registrations effectively ended with the July 2026
-wind-down and the database is paused, so 86 is stable and final.
+Reviewed CORE main at 025b105 against the workstation README, architecture,
+historical acquisition acceptance record and synthetic execution decision.
+The diagram describes documented inputs and outputs. Sheet and trace counts
+are illustrative. Historical data validation and versioned studies are
+implemented. Simulated orders and replay use retained synthetic inputs.
+Genuine replay requires separate approval and eligibility. Paper connectivity
+and statistical validation are pending. Live order transmission is unavailable.
 
-**Withheld.** Paying-customer, active-trader, funded-trader, purchaser,
-and evaluation-customer counts remain unpublished: they are separately
-definable and were not separately verified.
-
-**Historical claim.** "120+ users" (GitHub profile) and "more than 900
-commits" era claims predate this verification and are not supported;
-the GitHub profile correction remains a manual follow-up.
-
-**Current status.** Published as "86 registered platform users" in the
-Velocity case study (at-a-glance fact and outcome section), always framed
-as registrations during the operating period, never as customers.
+The owner confirmed current computer science study at WGU, founder status
+and quantitative development as a career goal. Professional history uses
+verified titles. Ongoing roles without current end-date evidence show start
+dates only. The public PDF remains frozen pending separate confirmation.
 
 ## Sensitive sources (never quote or screenshot)
 

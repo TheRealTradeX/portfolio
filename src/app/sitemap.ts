@@ -5,11 +5,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/work",
+    "/work/core",
     "/work/velocity",
+    "/work/rivyx",
     "/work/resolveos",
+    "/work/plate",
     "/work/velocityfunds-site",
     "/about",
-    "/resume",
   ];
   return routes.map((route) => ({
     url: `${siteConfig.url}${route}`,
