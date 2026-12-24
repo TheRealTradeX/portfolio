@@ -19,7 +19,7 @@ status differently, the site follows this ledger.
 **Confidence scale:** High = measured directly from files/history · Medium =
 stated in Jefrey's own docs and consistent with code · Low = unverifiable.
 
-**Resume source.** The public PDF is the frozen August version. The November master is separate.
+**Resume source.** The owner approved the 2027 public resume on December 24, 2026. It replaces the August PDF. The November master remains separate.
 
 ## Published claims
 
@@ -139,7 +139,7 @@ and statistical validation are pending. Live order transmission is unavailable.
 The owner confirmed current computer science study at WGU, founder status
 and quantitative development as a career goal. Professional history uses
 verified titles. Ongoing roles without current end-date evidence show start
-dates only. The public PDF remains frozen pending separate confirmation.
+dates only. The approved PDF was checked for phone numbers and recoverable redacted content. Its SHA-256 digest is pinned in the publication test.
 
 ## Velocity Funds and VELOCITY
 

@@ -98,7 +98,7 @@ describe("ResolveOS", () => {
 });
 
 describe("product status", () => {
-  it("keeps the archived resume behind the frozen download", async () => {
+  it("redirects the archived HTML resume to the approved public PDF", async () => {
     expect(await config.redirects?.()).toContainEqual({
       source: "/resume", destination: "/resume.pdf", permanent: false,
     });

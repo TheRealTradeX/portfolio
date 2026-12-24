@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sitemap from "@/app/sitemap";
@@ -36,7 +37,14 @@ describe("portfolio", () => {
     expect(siteConfig.url).toMatch(/^https:\/\//);
     expect(siteConfig.links.velocity).toBe("https://velocityfunds.io");
     expect(siteConfig.links.resume).toBe("/resume.pdf");
-    expect(readFileSync("public/resume.pdf").toString("ascii", 0, 5)).toBe("%PDF-");
+  });
+
+  it("publishes the approved public resume byte for byte", () => {
+    const pdf = readFileSync("public/resume.pdf");
+    expect(pdf.toString("ascii", 0, 5)).toBe("%PDF-");
+    expect(createHash("sha256").update(pdf).digest("hex")).toBe(
+      "2e387d454d371d50c8389c678242f4949926a51d262189d1cc415c6d9cc21a45",
+    );
   });
 
   it("keeps the recorded captures available at the documented paths", () => {
