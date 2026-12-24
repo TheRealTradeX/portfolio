@@ -11,7 +11,7 @@ import type { VisualAsset } from "@/types/content";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "The archived 2026 launch site for Velocity Funds’ retail futures evaluations, with CRM-connected lead capture and consent-gated analytics.";
+  "I built the 2026 Velocity Funds launch site, connected inquiries to the CRM and kept analytics off until visitors opted in. These screens show the original site.";
 
 export const metadata = pageMetadata({
   title: "Velocity Funds launch site",
@@ -22,19 +22,19 @@ export const metadata = pageMetadata({
 const images = {
   home: {
     src: "/work/velocityfunds-site/homepage-overview.webp",
-    alt: "velocityfunds.io homepage with the Velocity Funds wordmark, launch headline, evaluation call to action, and the first-party cookie consent prompt",
+    alt: "Archived 2026 Velocity Funds homepage with the evaluation offer and cookie consent prompt",
     width: 1600,
     height: 1000,
   },
   mobile: {
     src: "/work/velocityfunds-site/mobile-experience.webp",
-    alt: "velocityfunds.io homepage on a phone with the launch headline and evaluation call to action",
+    alt: "The original Velocity Funds evaluation offer on a phone",
     width: 780,
     height: 1650,
   },
   story: {
     src: "/work/velocityfunds-site/product-story.webp",
-    alt: "A mid-scroll act of velocityfunds.io showing a product panel pinned beside a pricing and rules summary",
+    alt: "The 2026 launch site showing a product view beside prices and evaluation rules",
     width: 1600,
     height: 1000,
   },
@@ -45,7 +45,7 @@ export default function VelocitySiteCaseStudy() {
     <CaseStudy next={{ href: "/work/velocity", name: "Velocity Funds" }}>
       <Intro
         title="Velocity Funds launch site"
-        lede="The original public website for Velocity Funds’ retail futures evaluation business. I designed and built the product narrative, lead capture system and integration with the production platform."
+        lede="I designed and built the original Velocity Funds site to explain our futures evaluations to retail traders. I also connected the inquiry form to the CRM we used to run the business."
         facts={[
           { label: "Role", value: "Product design and full-stack implementation" },
           { label: "Built", value: "March to July 2026" },
@@ -60,65 +60,62 @@ export default function VelocitySiteCaseStudy() {
         ]}
       />
 
-      <ShotWithPhone image={images.home} phone={images.mobile} title="The homepage">
-        A five-act scroll narrative built for the 2026 launch. The consent
-        prompt is part of the design.
+      <ShotWithPhone image={images.home} phone={images.mobile} title="The original homepage">
+        I organized the 2026 launch around five sections and included a consent prompt
+        on the page.
       </ShotWithPhone>
 
-      <Section id="problem" title="The problem">
+      <Section id="problem" title="What a trader needed to know">
         <p>
-          A funded-trader evaluation has rules, tiers, payouts, and risk
-          parameters that can bury a visitor in detail. The site had to make
-          the offer understandable in one pass, earn enough trust for a
-          financial commitment, and feed acquisition activity into the platform
-          the business ran on, with analytics held behind consent.
+          Before paying for an evaluation, a trader needed to understand the price, the
+          risk limits and what it took to qualify for a payout. My job was to
+          answer those questions without making someone read the rules for every
+          tier first.
         </p>
       </Section>
 
-      <Section id="decisions" title="Decisions">
-        <Note title="Story before specification">
+      <Section id="decisions" title="How I built the site">
+        <Note title="When to show the rules">
           <p>
-            The narrative explains the offer before pricing tables and rules
-            appear. The dense material stays one click away, as typed pricing
+            I explained how an evaluation worked before asking visitors to compare tiers. I
+            kept the details one click away in pricing tables built from typed
             data and a searchable FAQ.
           </p>
         </Note>
-        <Note title="Motion tied to comprehension">
+        <Note title="Keeping the product in view">
           <p>
-            GSAP ScrollTrigger drives the act transitions through a shared
-            section-pinning component. The three.js background loads lazily
-            with SSR disabled, third-party scripts are deferred, and the
-            product demo video went from 76 MB to 4 MB.
+            I used a shared GSAP ScrollTrigger component to hold the product on screen while
+            the explanation changed. I loaded the three.js background on demand
+            in the browser, deferred third-party scripts and cut the demo video
+            from 76 MB to 4 MB.
           </p>
         </Note>
-        <Note title="Acquisition connected to operations">
+        <Note title="Getting inquiries to the right place">
           <p>
-            A server-side route validates and rate-limits submissions, then
-            forwards them to the platform CRM over a token-authenticated
-            integration, so a lead on the marketing site becomes a record an
-            operator can work.
+            I validated and rate-limited submissions on the server. A token-authenticated
+            request then created a record in the platform’s CRM so an operator
+            could follow up.
           </p>
         </Note>
-        <Note title="Tracking waits for permission">
+        <Note title="Waiting for consent">
           <p>
-            A first-party consent framework gates the Meta, Google, and X
-            pixels behind explicit opt-in, and the original responses carried a
-            hand-written Content-Security-Policy.
+            I built a first-party consent prompt and kept the Meta, Google and X pixels off
+            until visitors opted in. I also wrote the site’s Content Security
+            Policy.
           </p>
         </Note>
       </Section>
 
-      <Shot image={images.story} title="Mid-story">
-        A product act pinned beside the pricing and rules summary.
+      <Shot image={images.story} title="Pricing and rules">
+        The product stayed in view as visitors compared the terms.
       </Shot>
 
-      <Section id="state" title="Current state">
+      <Section id="state" title="What’s at the address today">
         <p>
-          The site supported the original evaluation business until its
-          wind-down in July 2026. Following the firm’s transition into private
-          quantitative trading and research, velocityfunds.io became the official
-          website of VELOCITY. The screenshots here document the original launch
-          experience.
+          I retired the evaluation business in July 2026. The screenshots here preserve
+          the original launch site. After the firm shifted to private
+          quantitative research and trading technology, velocityfunds.io became
+          the official website of VELOCITY.
         </p>
       </Section>
     </CaseStudy>

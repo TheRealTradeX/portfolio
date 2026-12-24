@@ -7,7 +7,7 @@ import styles from "@/components/Portfolio.module.css";
 
 export const metadata = pageMetadata({
   title: "Work",
-  description: "Engineering case studies in quantitative research, financial operations, trading infrastructure and mobile development by Jefrey Peralta.",
+  description: "I built a futures evaluation platform and now develop research tools for VELOCITY. Here’s how I handled the engineering decisions behind these and other projects.",
   path: "/work",
 });
 

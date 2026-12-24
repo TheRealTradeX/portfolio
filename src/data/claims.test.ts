@@ -35,6 +35,16 @@ function matches(pattern: RegExp) {
 }
 
 describe("site-wide publication rules", () => {
+  it("preserves the headline and distinguishes current work from career plans", () => {
+    expect(page("").replace(/<\/?span>/g, "")).toContain(
+      "Software engineering for financial systems and quantitative research",
+    );
+    const background = readFileSync(join(root, "components", "ProfessionalBackground.tsx"), "utf8");
+    expect(background).toContain("long-term goal of specializing in quantitative development");
+    expect(background).toContain("Co-founder & Operations Lead");
+    expect(background).toContain("Lead Acquisition Manager & Salesforce Administrator");
+  });
+
   it("never describes coding tools", () => {
     expect(
       matches(/coding agents?|AI-assisted (development|engineering)|AI-powered development/i),
@@ -125,7 +135,8 @@ describe("product status", () => {
   it("RIVYX says it has no customers and names no vendor", () => {
     const study = page("work/rivyx");
     expect(study).toMatch(/no customers/);
-    expect(study).not.toMatch(/Sentinel/);
+    expect(study).not.toMatch(/Sentinel|fake provider/i);
+    expect(study).toContain("simulated provider");
   });
 
   it("PLATE says it has not been released", () => {
@@ -146,7 +157,7 @@ describe("product status", () => {
     expect(study).toContain("May 4, 2026");
     expect(study).toContain("July 2026");
     expect(study).toContain("August 2026");
-    expect(study).toContain("86");
+    expect(study).toMatch(/86 registered\s+users during its operating period from May through July 2026/);
     expect(study).toContain("237 API route handlers");
     expect(study).toMatch(/83\s+tables/);
   });

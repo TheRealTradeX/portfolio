@@ -8,7 +8,7 @@ import { siteConfig } from "@/data/site";
 const sans = localFont({ src: "../fonts/geist-latin.woff2", variable: "--geist", display: "swap" });
 const mono = localFont({ src: "../fonts/geist-mono-latin.woff2", variable: "--geist-mono", display: "swap" });
 
-const title = "Jefrey Peralta · Software Engineer | Quantitative Development";
+const title = "Jefrey Peralta · Software Engineer and Founder of Velocity Labs";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

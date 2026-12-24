@@ -8,16 +8,16 @@ import styles from "./CoreResearchFigure.module.css";
 const modes = ["Research", "Simulation"] as const;
 
 const research = [
-  ["Saved inputs", "A study preserves its dataset and configuration version.", "left", 86],
-  ["Time split", "The split keeps observations in chronological order.", "left", 9],
-  ["Holdout", "A later period is reserved for evaluation.", "right", 17],
+  ["Saved inputs", "CORE saves the dataset and settings version for each run.", "left", 86],
+  ["Time split", "I split the data by date to keep events in order.", "left", 9],
+  ["Holdout", "I set aside a later period to test the idea.", "right", 17],
 ] as const;
 
 const simulation = [
-  ["Input", "Replay reads the next observation from retained synthetic inputs.", "left", 18],
-  ["Order", "The simulator models an order without sending it to a broker.", "right", 18],
-  ["Fill", "The simulator records the fill against the modeled order.", "right", 82],
-  ["Ledger", "Simulated entries stay separate from the financial ledger.", "left", 82],
+  ["Input", "Replay starts with a saved synthetic observation.", "left", 18],
+  ["Order", "The order stays in the simulator. No broker receives it.", "right", 18],
+  ["Fill", "CORE links the simulated fill to its order.", "right", 82],
+  ["Ledger", "CORE records the fill in a separate simulation ledger.", "left", 82],
 ] as const;
 
 export function CoreResearchFigure() {

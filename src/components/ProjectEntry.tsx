@@ -32,7 +32,8 @@ export function CoreWorkstation() {
         />
       </a>
       <figcaption>
-        CORE research board. An isolated demo workspace with no instrument or experiments loaded.
+        CORE research board. This isolated demo workspace has no instrument selected or
+        experiments loaded.
       </figcaption>
     </figure>
   );
@@ -64,8 +65,8 @@ export function SelectedWork({ index = false }: { index?: boolean }) {
           </div>
         </div>
         <dl>
-          <div><dt>Market data</dt><dd>Source records and coverage checks for historical observations.</dd></div>
-          <div><dt>Backtesting</dt><dd>Versioned configurations, trading costs and chronological holdouts.</dd></div>
+          <div><dt>Market data</dt><dd>CORE records the source and checks for gaps before I run a study.</dd></div>
+          <div><dt>Backtesting</dt><dd>I can revisit the settings, account for trading costs and test on a later period.</dd></div>
           <div><dt>Simulation</dt><dd>{core.state}</dd></div>
         </dl>
         <CoreWorkstation />
@@ -77,10 +78,10 @@ export function SelectedWork({ index = false }: { index?: boolean }) {
           <p>{velocity.transition}</p>
           <p className={styles.state}>{velocity.state}</p>
           <dl className={styles.numbers}>
-            <div><dt>Registrations during operation</dt><dd>86</dd></div>
+            <div><dt>Registered users during operation</dt><dd>86</dd></div>
             <div><dt>API route handlers</dt><dd>237</dd></div>
           </dl>
-          <Link className={styles.read} href="/work/velocity">Read the production case study <span aria-hidden="true">→</span></Link>
+          <Link className={styles.read} href="/work/velocity">Inside the evaluation platform <span aria-hidden="true">→</span></Link>
         </div>
         <figure>
           <a href="/work/velocity/command-center.webp" className="frame-link block cursor-zoom-in" data-zoom>
@@ -88,16 +89,16 @@ export function SelectedWork({ index = false }: { index?: boolean }) {
               sizes="(min-width: 1100px) 54vw, 90vw"
               alt="Velocity Funds operations console with account activity, payout reviews and service health using synthetic data" />
           </a>
-          <figcaption>Operations console, 2026. Synthetic data.</figcaption>
+          <figcaption>Operations console, 2026. The account and payout data are synthetic.</figcaption>
         </figure>
       </section>
       <section className={styles.more}>
-        <h2>More engineering work</h2>
+        <h2>Other projects</h2>
         <ul>
           {supportingProjects.map((project) => <ProjectEntry project={project} key={project.slug} />)}
           {index && <ProjectEntry project={launchSite} />}
         </ul>
-        {!index && <Link className={styles.read} href="/work">All work <span aria-hidden="true">→</span></Link>}
+        {!index && <Link className={styles.read} href="/work">See all work <span aria-hidden="true">→</span></Link>}
       </section>
     </>
   );

@@ -10,7 +10,7 @@ import type { VisualAsset } from "@/types/content";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "An iOS meal planner that builds a week of dinners around a household, a budget, and what is already in the kitchen.";
+  "I’m building an iOS meal planner that accounts for pantry stock, recipe portions and the cost of whole packages. PLATE is still in private development.";
 
 export const metadata = pageMetadata({
   title: "PLATE",
@@ -65,7 +65,7 @@ export default function PlateCaseStudy() {
     <CaseStudy next={{ href: "/work/core", name: "CORE" }}>
       <Intro
         title="PLATE"
-        lede="An iOS meal planner that builds a week of dinners around a household, a budget, and what is already in the kitchen."
+        lede="A recipe might call for half an onion, but you usually buy a whole one. I’m building PLATE, an iOS meal planner that calculates what goes into a week of dinners and what you’ll actually need to buy."
         facts={[
           { label: "Role", value: "Founder and engineer" },
           { label: "Company", value: "Velocity Labs" },
@@ -79,94 +79,94 @@ export default function PlateCaseStudy() {
 
       <Phones
         images={[images.welcome, images.plan, images.recipe, images.grocery]}
-        title="From welcome to the shop"
+        title="From welcome to grocery list"
         priority
       >
-        These screens come from the app&apos;s web build at iPhone size, with a
-        fictional household, store, and development prices. Native materials
-        such as the liquid-glass navigation appear only on a device.
+        These are iPhone-sized views of the web build with a fictional household, a
+        fictional store and development prices. Native effects like the
+        liquid-glass navigation appear only on a device.
       </Phones>
 
-      <Section id="problem" title="The problem">
+      <Section id="problem" title="What makes a week work?">
         <p>
-          Planning a week of dinners means balancing who is eating, what they
-          can&apos;t eat, what the week can cost, and what is already in the
-          kitchen. Each of those changes the answer, and the work starts over
-          every week.
+          A dinner can fit the budget and still be useless if it needs an appliance you
+          don’t own or takes too long on a weeknight. The rest of the week has
+          to work for the same people, with the same pantry and the same grocery
+          budget.
         </p>
       </Section>
 
-      <Section id="built" title="What I built">
+      <Section id="built" title="From household to shopping list">
         <p>
-          An eight-step onboarding turns a household into planning constraints.
-          The planner builds a week that fits them, each night opens into a
-          recipe scaled to the household, and the grocery list comes from what
-          the week needs minus what the kitchen already holds. There is no
-          account, and everything stays on the phone.
+          I use eight onboarding steps to collect the household’s needs. PLATE plans
+          dinners, scales each recipe and subtracts what’s already in the
+          kitchen from the grocery list. Everything stays on the phone. There’s
+          no account to create.
         </p>
       </Section>
 
       <Phones
         images={[images.household, images.week, images.ready, images.meals]}
-        title="Onboarding and the week"
+        title="Setting up the week"
       >
-        The household, its nights and budget, a final review, and the dinners
-        that come out of it.
+        Choose who’s eating, which nights to cook and how much to spend, then review the
+        plan.
       </Phones>
 
-      <Section id="architecture" title="Architecture decisions">
-        <Note title="A deterministic planner">
+      <Section id="architecture" title="How the planner decides">
+        <Note title="Which rules can bend?">
           <p>
-            Allergens, diets, appliances, and cook time are hard filters.
-            Preferences are explainable weighted scores. The planner is pure
-            TypeScript with no framework or database imports, so the same
-            input, catalog, and prices produce the same week. When no week can
-            fit, it says so.
+            I rule out recipes that conflict with allergies, diets, available appliances or
+            cooking time. Then I score the remaining options by preference. The
+            planner is pure TypeScript with no framework or database imports.
+            Given the same inputs, catalog and prices, it returns the same week
+            or tells you it can’t find a fit.
           </p>
         </Note>
-        <Note title="Allergens come from ingredients">
+        <Note title="Checking the ingredients">
           <p>
-            Allergen and dietary claims are not authored fields. The content
-            build derives them from each recipe&apos;s ingredients, and the
-            decoder rejects a recipe that tries to declare its own.
+            The catalog build derives dietary and allergen labels from each recipe’s
+            ingredients. The importer rejects recipes that supply their own
+            labels, reducing the risk of a recipe edit leaving an old claim
+            behind.
           </p>
         </Note>
-        <Note title="Two prices for two questions">
+        <Note title="Pricing the grocery trip">
           <p>
-            The planner compares weeks on food value, which is what the cooking
-            consumes. The household plans a shop from the estimated basket,
-            which counts whole packages, since half an onion still means buying
-            one.
+            I compare menus using the value of the food each recipe consumes. For the
+            shopping estimate, I subtract pantry stock and round what’s left up
+            to whole packages. That’s where the other half of the onion shows
+            up.
           </p>
         </Note>
-        <Note title="Inventory is one number">
+        <Note title="Keeping one inventory count">
           <p>
-            The app stores how much of each thing is in the kitchen, and
-            derives everything else on request. A stored reservation would be
-            a second copy of the same fact, and the copies would drift when a
-            week is regenerated or the app quits mid-write.
-          </p>
-        </Note>
-      </Section>
-
-      <Section id="challenges" title="Challenges">
-        <Note title="Honest prices without a backend">
-          <p>
-            Prices ship inside the app as reviewed snapshots and are decoded
-            field by field at load. A basket with a missing price is reported
-            as incomplete instead of being shown as a lower total.
-          </p>
-        </Note>
-        <Note title="A catalog that covers real households">
-          <p>
-            Recipes are reviewed JSON built into a validated snapshot, and a
-            coverage report shows which household shapes the catalog cannot yet
-            fill.
+            I store the quantity on hand and calculate what the plan needs each time.
+            Storing reservations separately would leave two numbers to keep in
+            sync if you replaced a plan or the app closed halfway through a
+            write.
           </p>
         </Note>
       </Section>
 
-      <Section id="state" title="Current state">
+      <Section id="challenges" title="Where a plan can fall short">
+        <Note title="A missing price isn’t zero">
+          <p>
+            I ship reviewed price snapshots with the app and check each field when it loads.
+            If a price is missing, I mark the basket estimate incomplete so it
+            doesn’t look cheaper than it is.
+          </p>
+        </Note>
+        <Note title="Finding holes in the catalog">
+          <p>
+            I review the recipes as JSON and build a validated catalog. A coverage report
+            shows which combinations of household needs still leave the planner
+            short of dinners.
+          </p>
+        </Note>
+      </Section>
+
+      <Section id="state" title="What works today">
         <StateTable
           rows={[
             {
@@ -177,7 +177,7 @@ export default function PlateCaseStudy() {
             {
               label: "Placeholder",
               detail:
-                "The Discover tab is a placeholder, and every meal uses the same plate artwork.",
+                "Discover is still a placeholder. Every meal uses the same illustration.",
             },
             {
               label: "Not built",
@@ -186,12 +186,11 @@ export default function PlateCaseStudy() {
           ]}
         />
         <p>
-          PLATE has not been released. It runs through Expo Go, and native
-          testing on a device is still ahead.
+          PLATE has not been released. I run it through Expo Go and still need to test the
+          native app on a device.
         </p>
         <p>
-          The app has 22 screens, 30 recipes, 80 ingredients, and 10 database
-          migrations.
+          The app has 22 screens, 30 recipes, 80 ingredients and 10 database migrations.
         </p>
       </Section>
     </CaseStudy>

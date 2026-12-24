@@ -12,7 +12,7 @@ import type { VisualAsset } from "@/types/content";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "A recovery CRM for teams that manage delinquent commercial accounts, covering the work queue, offers, settlements, payments, and client reporting.";
+  "I built ResolveOS to track commercial accounts and payments. I explain how I protect records from conflicting edits and test new workflows on staging.";
 
 export const metadata = pageMetadata({
   title: "ResolveOS",
@@ -37,11 +37,11 @@ const phone = (name: string, alt: string): VisualAsset => ({
 const images = {
   commandCenter: desktop(
     "command-center",
-    "ResolveOS Command Center with a Needs You panel of approvals, settlement work, client responses, and unmatched deposits, beside the day's collections and queues for approvals, allocation, and payment exceptions, using fictional data",
+    "ResolveOS staging console with approval queues, unmatched deposits, client responses and daily collections on fictional data",
   ),
   home: desktop(
     "home",
-    "ResolveOS Home with the daily briefing, collected against expected cash, the offer flow, portfolio health, and the monthly goal, using fictional data",
+    "ResolveOS staging home with expected and collected payments, open offers and monthly progress on fictional data",
   ),
   homePhone: phone(
     "phone-home",
@@ -49,11 +49,11 @@ const images = {
   ),
   workspace: desktop(
     "account-workspace",
-    "ResolveOS Account Workspace for a fictional business, with last-worked status, account age, priority, logged payments, account details, and servicing terms",
+    "Account history, priority, payments and servicing terms for a fictional business",
   ),
   offers: desktop(
     "offer-desk",
-    "ResolveOS Offer Desk board with columns for draft, admin review, approved, with client, and countered offers, above summary figures for open offers and client acceptance",
+    "Offer Desk grouping offers by status from draft through client review and counteroffers",
   ),
   portal: phone(
     "phone-portal",
@@ -65,11 +65,11 @@ const images = {
   ),
   ledger: desktop(
     "ledger",
-    "ResolveOS ledger with a week of payment progress, a table of simulated processor payments, bank deposit matching, and client remittances",
+    "Staging ledger showing simulated payments, deposit matching and client remittances",
   ),
   ask: desktop(
     "ask",
-    "Ask ResolveOS answering which accounts are overdue for follow-up with a table of accounts, clients, and due dates, and a line showing the sources used",
+    "Ask ResolveOS listing overdue follow-ups by account, client and due date with the source records below",
     1426,
   ),
 };
@@ -79,7 +79,7 @@ export default function ResolveOSCaseStudy() {
     <CaseStudy next={{ href: "/work/plate", name: "PLATE" }}>
       <Intro
         title="ResolveOS"
-        lede="A recovery CRM for teams that manage delinquent commercial accounts. It covers the daily work queue, offers and approvals, settlements, payments, and client reporting."
+        lede="In commercial finance, I’ve managed portfolios and reconciled payments. Following up on an overdue account means knowing what was promised, what was paid and who approved the terms. I built ResolveOS to put that history in one place."
         facts={[
           { label: "Role", value: "Founder and engineer" },
           { label: "Company", value: "Velocity Labs" },
@@ -89,49 +89,47 @@ export default function ResolveOSCaseStudy() {
           },
           {
             label: "State",
-            value: "Legacy CRM in production. New workflows on staging and in demos.",
+            value: "The original CRM is in production. New workflows are on staging or in demos.",
           },
         ]}
       />
 
       <Shot image={images.commandCenter} title="Command Center" priority>
-        Staging demo of approvals, settlement, allocation, client responses, and payment
-        exceptions on one screen. Every screen on this page is the staging
-        build with fictional data.
+        Managers can see which approvals, settlements, client responses and unmatched
+        payments need attention. All screenshots show the staging build with
+        fictional data.
       </Shot>
 
-      <Section id="problem" title="The problem">
+      <Section id="problem" title="Reconstructing an agreement">
         <p>
-          A recovery team works hundreds of accounts at once. Each account
-          carries a balance, a payment arrangement, an open negotiation, and a
-          client&apos;s rules about what can be offered. That work tends to
-          live across spreadsheets, inboxes, and memory, which leaves no
-          dependable record of who decided what, or why.
+          A spreadsheet might have the balance, an email might have the client’s terms and
+          the collector might be the only person who knows when to follow up.
+          With hundreds of accounts in progress, it’s easy to lose the thread.
         </p>
         <p>
-          The cost shows up as money, through a missed follow-up, a payment
-          nobody matched, or an offer sent outside a client&apos;s rules.
+          That can mean missing a payment, overlooking a follow-up or sending an offer the
+          client never authorized. I wanted someone opening the account to be
+          able to reconstruct the agreement.
         </p>
       </Section>
 
-      <Section id="built" title="What I built">
+      <Section id="built" title="From the queue to the client">
         <p>
-          ResolveOS gives each role its own view of the same records.
-          On staging, collectors start from a prioritized queue. In the demo, managers work
-          approvals and exceptions from the Command Center, and clients decide
-          offers in their own portal. Every step leaves a record that reporting
-          can read directly.
+          I built different views around the same account record. On staging, collectors
+          work through a prioritized queue. In the demo, managers review
+          exceptions in the Command Center and clients respond to offers in
+          their portal. Each decision becomes part of the history the reports
+          use.
         </p>
       </Section>
 
       <ShotWithPhone image={images.home} phone={images.homePhone} title="Home">
-        The day&apos;s briefing, expected cash, portfolio health, and the work
-        queue. The same screen reflows to one column on a phone.
+        Collectors can check the day’s queue, expected payments and portfolio health.
+        The phone view stacks the same information in one column.
       </ShotWithPhone>
 
       <Shot image={images.workspace} title="Account Workspace">
-        The full record for one account, with its terms, activity, and
-        payments in one place.
+        Servicing terms, previous activity and logged payments for one account.
       </Shot>
 
       <ShotWithPhone
@@ -139,120 +137,110 @@ export default function ResolveOSCaseStudy() {
         phone={images.portal}
         title="Offer Desk and Client Portal"
       >
-        A collector drafts an offer, a manager approves it against the
-        client&apos;s rules, and the client accepts, counters, or declines in
-        the portal.
+        A collector drafts the offer. A manager checks it against client rules, then the
+        client can accept, counter or decline.
       </ShotWithPhone>
 
       <Shot image={images.reports} title="Reports">
-        A computed summary in plain English, monthly comparisons, and client
-        breakdowns. Figures that rely on demo data are labeled in the
-        interface.
+        The summary compares monthly collections and breaks them down by client. The
+        interface flags figures that use demo data.
       </Shot>
 
       <Shot image={images.ledger} title="Ledger and remittance">
-        Daily payment progress, deposit matching, and client remittances. The
+        Operators can match deposits to payments and track what’s owed to clients. The
         processor and bank feed are simulated on staging.
       </Shot>
 
-      <Section id="architecture" title="Architecture decisions">
-        <Note title="Every write is a named command">
+      <Section id="architecture" title="Protecting the record">
+        <Note title="Two people editing one offer">
           <p>
-            Row-level security grants read access only. Changes go through
-            named database commands that check the member&apos;s capabilities,
-            require the row version the member was looking at, and write an
-            audit event in the same transaction. A stale screen cannot
-            overwrite newer work, and no change exists without a record of who
-            made it.
+            Members can read the rows they’re authorized to see. Every change goes through a
+            named database command that checks the person’s permissions and the
+            version they saw on screen. If someone else has already changed the
+            record, the update stops. Otherwise the change and its audit event
+            commit together.
           </p>
         </Note>
-        <Note title="Demo domains stay out of production">
+        <Note title="Keeping demo data out of production">
           <p>
-            Offers, settlement, the client portal, and simulated payments run
-            on a separate demo schema behind a domain interface. The adapter
-            exists only in staging builds, and a bundle scan in CI confirms it
-            never reaches production. That let me build and test the whole
-            workflow end to end before committing the CRM to it.
+            I put offers, settlements, the client portal and simulated payments in a
+            separate demo schema. Only staging builds include the adapter that
+            connects those screens to the schema. CI scans the production bundle
+            for it. That lets me test the whole sequence before connecting it to
+            production records.
           </p>
         </Note>
-        <Note title="Database changes are releases">
+        <Note title="Rehearsing database releases">
           <p>
-            Schema changes ship through release tooling that pins each release
-            to a commit, rehearses it first, and can reverse it.
+            I tie each database release to a specific commit. The tooling lets me rehearse
+            the change and reverse it if needed.
           </p>
         </Note>
       </Section>
 
       <Flow
-        title="The write path"
+        title="How an edit reaches the database"
         steps={[
           {
             name: "Browser",
-            detail: "Sends a named command with the expected row version and a command ID.",
+            detail: "Sends the command ID and the version the person saw.",
           },
           {
             name: "Public wrapper",
-            detail: "Runs as the member, so the database knows who is asking.",
+            detail: "Runs under the member’s identity.",
           },
           {
             name: "Private command",
-            detail: "Checks capabilities and the version, then applies the change.",
+            detail: "Checks permissions and the version before making the change.",
           },
           {
             name: "Tables and event log",
-            detail: "The change and its audit event commit together.",
+            detail: "Saves the update and its audit event together.",
           },
         ]}
       >
-        Direct table writes are not available to members at any point in this
-        path.
+        Members can’t write directly to the tables.
       </Flow>
 
-      <Section id="ai" title="Applied AI">
+      <Section id="ai" title="How ResolveOS answers questions">
         <p>
-          AI capabilities are in development. ResolveOS already answers common
-          operational questions and prepares Account briefs from authorized
-          records, with sources shown, using deterministic logic. Model-written
-          explanations come next, grounded in those same facts, with people
-          approving anything consequential.
+          Ask ResolveOS can tell a collector which accounts are overdue for follow-up. On
+          staging, I compute that answer and the account briefs directly from
+          records the person can read. I show the sources alongside the answer.
         </p>
         <p>
-          The order of operations is the important part. The answer is computed
-          first, reading as the member who asked, so it can never show more
-          than that member may see. A model runs only when one is configured,
-          and it can only explain facts it was given. It has no tools, requests
-          run with storage off, and every citation and number in its response
-          is validated. That layer is built and gated, and it has not yet run
-          against a live model.
+          AI capabilities are in development. I’ve built a separate layer to explain the
+          results. The model gets only the facts it needs and has no tools.
+          Requests have storage disabled. The code checks each number and
+          citation, and people retain approval over consequential actions. This
+          layer is gated and has not yet run against a live model.
         </p>
       </Section>
 
       <Shot image={images.ask} title="Ask ResolveOS">
-        An answer from authorized records, with the sources listed underneath.
-        This answer comes from deterministic logic, with no model involved.
+        The list comes from a query on authorized records. The sources appear
+        underneath. No model generated this answer.
       </Shot>
 
-      <Section id="challenges" title="Challenges">
-        <Note title="Messy source data">
+      <Section id="challenges" title="Working with changing records">
+        <Note title="Importing inconsistent spreadsheets">
           <p>
-            Accounts arrive as spreadsheets with inconsistent headers, dates,
-            and money formats. The importer maps 32 header variations onto 13
-            fields and normalizes values before anything reaches the database.
+            I mapped 32 variations in spreadsheet headers to 13 fields. The importer also
+            standardizes dates and amounts before it writes to the database.
           </p>
         </Note>
-        <Note title="Three audiences on one record">
+        <Note title="Protecting an unfinished draft">
           <p>
-            An offer moves between a collector, a manager, and a client, and
-            any of them can act while another is looking at an older screen.
-            Open queues refresh every few seconds while visible, stop in hidden
-            tabs, and back off after a failure. A refresh never replaces an
-            unsaved draft. The member is told the offer changed, and the
-            expected version on the command stops a stale submission.
+            Rejecting a stale update solves only half the problem. A collector can still
+            lose a draft if the screen refreshes mid-edit. I keep the draft in
+            place and flag the change. Visible queues refresh every few seconds,
+            pause in hidden tabs and wait longer between attempts after a
+            failure.
           </p>
         </Note>
       </Section>
 
-      <Section id="state" title="Current state">
+      <Section id="state" title="What’s in production">
         <StateTable
           rows={[
             {
@@ -273,23 +261,22 @@ export default function ResolveOSCaseStudy() {
             {
               label: "AI in development",
               detail:
-                "Ask ResolveOS and Account briefs run on staging with deterministic logic. Model-written explanations are gated and have not run live.",
+                "Ask ResolveOS and account briefs use deterministic logic on staging. Model explanations remain gated and haven’t run live.",
             },
             {
               label: "Roadmap",
               detail:
-                "Live grounded explanations, an Account Copilot, narrated briefings, explained prioritization, draft communications, human-approved actions, a debtor portal, document handling, and a real payment processor.",
+                "Model explanations grounded in records, an Account Copilot, narrated briefings, reasons for queue priorities, draft messages, actions that require approval, a debtor portal, document handling and a real payment processor.",
             },
           ]}
         />
         <p>
-          These features will reach production in stages. The work that comes
-          first is a proven backup and restore, one reconciled release line,
-          and authoritative data domains to replace each demo surface.
+          Before I move more workflows into production, I need to verify that I can
+          restore a backup, bring the releases back into sync and replace each
+          demo data source with the real system of record.
         </p>
         <p>
-          The CRM schema has 15 tables, 26 write commands, and 20 reads, and
-          681 unit tests run in CI.
+          The CRM has 15 tables, 26 write commands and 20 reads. CI runs 681 unit tests.
         </p>
       </Section>
     </CaseStudy>

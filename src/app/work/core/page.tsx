@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "CORE · Quantitative research infrastructure",
-  description: "CORE is VELOCITY’s proprietary quantitative research infrastructure, in development for historical market data, reproducible backtests and synthetic replay.",
+  description: "I’m building CORE for VELOCITY. Here’s how I check historical data, reproduce a backtest and trace a simulated order using synthetic inputs.",
   path: "/work/core",
 });
 
@@ -14,7 +14,7 @@ export default function CoreCaseStudy() {
     <CaseStudy next={{ href: "/work/velocity", name: "Velocity Funds" }}>
       <Intro
         title="CORE"
-        lede="I’m building CORE to support VELOCITY’s transition into quantitative research and proprietary trading. When I reopen a backtest, I want to know exactly which observations were available, which assumptions I used and what changed between runs."
+        lede="Trading gave me ideas about how markets behave. I wanted a way to test those ideas systematically and see how much the answer depended on my assumptions. That’s why I’m building CORE, VELOCITY’s proprietary quantitative research infrastructure, in Python and TypeScript."
         facts={[
           { label: "Role", value: "Founder and software engineer" },
           {
@@ -22,7 +22,7 @@ export default function CoreCaseStudy() {
             value: <>Quantitative research infrastructure for <VelocityWebsite inline /></>,
           },
           { label: "Built with", value: "Python, FastAPI, TypeScript, Next.js and SQLite" },
-          { label: "State", value: "Active research and development. Live orders are unavailable." },
+          { label: "State", value: "In development for internal research. Live orders are unavailable." },
         ]}
       />
 
@@ -30,33 +30,36 @@ export default function CoreCaseStudy() {
         <CoreWorkstation />
       </div>
 
-      <Section id="data" title="Where the data came from">
+      <Section id="data" title="Checking the historical record">
         <p>
-          I built a common validation path for historical market data from
-          file imports and a historical data provider. The workstation records
-          the source and checks timestamps, contract identity and coverage.
+          If I change the fees in a backtest, I expect the result to change. A gap in the
+          data can change it too. Files and records from a historical provider
+          go through the same checks in CORE. It records the source, verifies
+          the contract and checks the timestamps against the period I want to
+          study.
         </p>
         <p>
-          A missing interval can change a study. CORE flags gaps during import
-          and blocks studies that cross missing observations. The operator can
-          inspect the affected dataset before choosing a sample.
+          I didn’t want the validity of a study to depend on whether I noticed a warning.
+          CORE blocks a study that crosses a gap. I can inspect the missing
+          interval before I choose a sample.
         </p>
       </Section>
 
-      <Section id="testing" title="Designing a repeatable study">
-        <Note title="Keep the version that ran">
+      <Section id="testing" title="Reproducing a backtest">
+        <Note title="Keeping the version I tested">
           <p>
-            Editing a saved configuration creates a new version. A study records
-            the input data and configuration that produced it. I can revisit a
-            result after changing an assumption and trace it back to the earlier
-            version.
+            Editing a saved configuration creates a new version. Each run points back to the
+            dataset and the version it used. I can change a setting today and
+            still recover the exact inputs behind yesterday’s result.
           </p>
         </Note>
-        <Note title="Preserve the order of observations">
+        <Note title="Reusing a holdout">
           <p>
-            The backtest reserves a later period for evaluation and accounts for
-            fees and slippage. I can review the sample size and repeated use of
-            the holdout before interpreting a result.
+            I reserve a later period for evaluation and include fees and slippage in the
+            backtest. Before drawing conclusions, I check the sample size and
+            how often I’ve used that holdout. Each time I revise an idea based
+            on the same period, I’m learning what works for those particular
+            dates.
           </p>
         </Note>
       </Section>
@@ -71,7 +74,7 @@ export default function CoreCaseStudy() {
               alt: "Empty market data import dialog with fields for contract, source, interval and provenance",
             },
             title: "Market data import",
-            caption: "The form records where each file came from. No file or instrument is selected.",
+            caption: "This is where I record the source and contract. The form is empty.",
           },
           {
             image: {
@@ -81,21 +84,20 @@ export default function CoreCaseStudy() {
               alt: "Backtesting setup in CORE awaiting a saved strategy version",
             },
             title: "Study setup",
-            caption: "The empty workspace shows the prerequisite for a study. A saved version links the inputs to the run.",
+            caption: "I need to save a version before I can run a backtest. This workspace has none.",
           },
         ]}
       />
 
-      <Section id="simulation" title="Testing the order lifecycle">
+      <Section id="simulation" title="Tracing a simulated order">
         <p>
-          I use retained synthetic data to exercise modeled orders in a
-          controlled sequence. Replay makes each step inspectable, from the
-          observation a decision used through the simulated fill and resulting
-          account entry.
+          I use retained synthetic inputs to step through an order one event at a time. I
+          can stop at a simulated fill and work backward to the order and the
+          observation behind it.
         </p>
         <p>
-          Simulation accounting has its own records. This keeps modeled activity
-          separate from the operator’s financial ledger.
+          I record simulated fills in their own ledger. That keeps the simulation separate
+          from the financial records.
         </p>
       </Section>
 
@@ -103,17 +105,17 @@ export default function CoreCaseStudy() {
         <CoreResearchFigure />
       </div>
 
-      <Section id="state" title="Current scope">
+      <Section id="state" title="Where CORE stands">
         <p>
-          CORE is being developed for internal research at VELOCITY. My current
-          focus is making historical studies reproducible and simulation behavior
-          inspectable before introducing additional trading integrations.
+          CORE is in development for internal research at VELOCITY. My priority is
+          reproducing studies and tracing each step in a simulation before
+          adding more integrations.
         </p>
         <StateTable rows={[
-          { label: "Implemented", detail: "Historical data validation, experiment versioning and chronological studies with costs." },
-          { label: "Synthetic simulation", detail: "Single-contract historical runs and interactive replay on retained synthetic inputs." },
-          { label: "Restricted access", detail: "Historical data selection requires eligibility checks and separate approval. Replay on genuine tick data is disabled." },
-          { label: "Future work", detail: "Paper connectivity and statistical validation remain pending. CORE has no live order path." },
+          { label: "Working", detail: "CORE validates historical data, versions experiments and runs chronological backtests with costs." },
+          { label: "Synthetic simulation", detail: "I can simulate one contract over a saved sequence of synthetic inputs or step through it one event at a time." },
+          { label: "Data access", detail: "Selecting historical data requires eligibility checks and separate approval. Replay on genuine tick data is disabled." },
+          { label: "Still ahead", detail: "Paper trading connectivity and statistical validation remain pending. CORE has no live order path." },
         ]} />
       </Section>
     </CaseStudy>

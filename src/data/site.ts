@@ -11,7 +11,7 @@ export const siteConfig = {
   tagline: "Financial systems and quantitative research",
   company: "Velocity Labs",
   description:
-    "Software engineer and founder of Velocity Labs. I build financial systems and quantitative research infrastructure in Python and TypeScript.",
+    "I’m Jefrey Peralta, a software engineer and founder of Velocity Labs. I built and ran Velocity Funds’ evaluation platform. Now I’m building CORE.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.jefreyperalta.dev",
   location: "New Jersey",
   email: "peraltajefrey@gmail.com",

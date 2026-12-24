@@ -12,7 +12,7 @@ import type { VisualAsset } from "@/types/content";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "White-label technology for proprietary trading firms: a branded trader portal and firm console, deployed as one isolated stack per firm.";
+  "I’m designing RIVYX with an isolated stack per firm. Here’s how I weigh the deployment cost and test provisioning with a simulated provider.";
 
 export const metadata = pageMetadata({
   title: "RIVYX",
@@ -30,7 +30,7 @@ const desktop = (name: string, alt: string, height = 1920): VisualAsset => ({
 const images = {
   risk: desktop(
     "account-risk",
-    "RIVYX Account Risk console ranking live accounts as critical, elevated, watch, or healthy, with balance, equity, drawdown floor, cushion, and objectives, for a fabricated demo firm",
+    "RIVYX demo accounts ranked by risk, with each account’s equity, drawdown floor and remaining cushion",
   ),
   dashboard: desktop(
     "trader-dashboard",
@@ -44,19 +44,19 @@ const images = {
   },
   account: desktop(
     "account-detail",
-    "RIVYX funded account detail with trading objectives, a breached trailing drawdown, balance and equity against the floor, and a performance score",
+    "RIVYX demo account showing a trailing drawdown breach, objectives, balance and equity",
   ),
   traderPayouts: desktop(
     "trader-payouts",
-    "RIVYX trader payouts screen with a request form, payout cap, cooldown status, and a list of payout requirements computed from the trading ledger",
+    "Payout request form with the cap, waiting period and eligibility checks for a demo trader",
   ),
   adminPayouts: desktop(
     "admin-payouts",
-    "RIVYX firm payouts console with pending requests, total paid out, denial rate, and a table of payout requests by trader and status",
+    "Firm console listing demo payout requests by trader and status alongside totals and denial rate",
   ),
   diagnostics: desktop(
     "diagnostics",
-    "RIVYX Diagnostics with a firm snapshot and platform usage computed by the metering function, including a detail hash for each period",
+    "RIVYX Diagnostics showing usage and the detail hash for each billing period",
     1040,
   ),
 };
@@ -66,7 +66,7 @@ export default function RivyxCaseStudy() {
     <CaseStudy next={{ href: "/work/resolveos", name: "ResolveOS" }}>
       <Intro
         title="RIVYX"
-        lede="White-label technology for proprietary trading firms. Each firm gets a branded trader portal and an operations console, deployed as its own isolated stack."
+        lede="At Velocity Funds, I had one firm’s rules to think about. With RIVYX, I’m rebuilding the trader portal and operations console so a firm can use its own programs, vendors and branding without sharing a database with another firm."
         facts={[
           { label: "Role", value: "Founder and engineer" },
           { label: "Company", value: "Velocity Labs" },
@@ -74,37 +74,36 @@ export default function RivyxCaseStudy() {
             label: "Built with",
             value: "Next.js, TypeScript, PostgreSQL, Supabase, Turborepo",
           },
-          { label: "State", value: "In development, with no customers yet" },
+          { label: "State", value: "In development. No customers yet." },
         ]}
       />
 
       <Shot image={images.risk} title="Account Risk" priority>
-        Demo accounts ranked by distance to their drawdown floor, computed from
-        the trading ledger and the program rules. Every screen on this page is
-        the real application running locally for Northwind Futures, a
-        fabricated demo firm.
+        I rank accounts by how close they are to their drawdown floor, using the trading
+        ledger and program rules. All the screens here come from the real app
+        running locally for Northwind Futures, a fictional firm.
       </Shot>
 
-      <Section id="problem" title="The problem">
+      <Section id="problem" title="What carries over between firms">
         <p>
-          A proprietary trading firm sells evaluations, tracks live accounts
-          against drawdown rules, and pays out funded traders. Each of those
-          steps touches money, and they all have to agree on what is true.
+          A firm selling futures evaluations needs to know whether a trader paid, which
+          account they received, how much risk they can take and whether they
+          qualify for a payout.
         </p>
         <p>
-          Operating Velocity Funds showed me how much of that work is common to every
-          firm, and how much risk sits in the gaps between vendors.
+          Running Velocity Funds showed me where those answers could get out of sync. I
+          wanted to keep the checks I’d built there and give each firm room to
+          set its own rules.
         </p>
       </Section>
 
-      <Section id="built" title="What I built">
+      <Section id="built" title="What a firm can configure">
         <p>
-          RIVYX takes the payment, risk, and payout systems I ran at Velocity Funds
-          and rebuilds them as a product other firms can deploy. The trader
-          portal covers accounts, objectives, and payouts. The firm console
-          covers traders, orders, payouts, risk, and an append-only activity
-          log. A versioned settings document controls each firm&apos;s brand,
-          programs, rules, modules, and vendors.
+          I moved the brand, programs, rules, modules and vendors into a versioned
+          settings document. Traders can check their accounts, objectives and
+          payout requirements in the portal. Operators can review traders,
+          orders, payouts and risk in the console, with an append-only log of
+          their actions.
         </p>
       </Section>
 
@@ -113,14 +112,13 @@ export default function RivyxCaseStudy() {
         phone={images.dashboardPhone}
         title="Trader dashboard"
       >
-        Balance, performance, active accounts, and live trades. On a phone the
-        navigation moves to a bottom bar.
+        The same account, performance and trade views fit on a phone, with navigation
+        along the bottom.
       </ShotWithPhone>
 
       <Shot image={images.account} title="Account detail">
-        Objectives, drawdown floors, and a performance score for one funded
-        account. This account has breached its trailing drawdown, and the
-        screen says so.
+        This demo account fell below its trailing drawdown floor. The trader can see the
+        breach alongside the objectives and performance score.
       </Shot>
 
       <ShotPair
@@ -129,113 +127,110 @@ export default function RivyxCaseStudy() {
             image: images.traderPayouts,
             title: "Trader payouts",
             caption:
-              "Each requirement is computed from the ledger and explained to the trader.",
+              "The portal explains each requirement using the trader’s ledger.",
           },
           {
             image: images.adminPayouts,
             title: "Firm payouts",
-            caption: "Review, approval, and manual-rail completion for operators.",
+            caption: "Operators can review a request, approve it and record a manual payout in the demo.",
           },
         ]}
       />
 
-      <Section id="architecture" title="Architecture decisions">
-        <Note title="One stack per firm">
+      <Section id="architecture" title="Engineering tradeoffs">
+        <Note title="A separate deployment for every firm">
           <p>
-            Each firm gets its own database, deployments, and secrets. No table
-            has a tenant column, because there are no cross-tenant rows to
-            filter. A query in one firm&apos;s stack cannot reach another
-            firm&apos;s data, and a firm can be migrated or removed on its own.
-            The cost is operational, since every release has to reach every
-            stack.
+            I designed RIVYX around a separate database, deployment and set of secrets for
+            each firm. A query would only need to work with one firm’s records,
+            reducing the risk of a missing filter exposing another firm’s data.
+            That would also let me migrate one firm independently. The tradeoff
+            is that each release would need to reach every deployment.
           </p>
         </Note>
-        <Note title="Trading interfaces stay outside the platform">
+        <Note title="Where account data comes from">
           <p>
-            RIVYX never embeds or hosts a trading interface. A firm configures
-            external platforms, and the trader opens one in a new tab. Data of
-            record and risk read the trading engine directly, so they never
-            depend on the platform a trader happens to be looking at.
+            A trader opens the firm’s chosen trading platform in a separate tab. I designed
+            RIVYX to read account and risk data directly from the engine through
+            an adapter. That keeps the source of those numbers independent of
+            the interface the trader opens.
           </p>
         </Note>
-        <Note title="Nothing is done until it is read back">
+        <Note title="Confirming an account">
           <p>
-            A provisioning request returns as automated or manual, and the
-            caller cannot treat either as complete. Only the platform reading
-            the engine&apos;s own view confirms an account. That rule is
-            carried over from operating Velocity Funds.
+            One lesson from Velocity Funds was to check what the engine actually recorded. A
+            provisioning response tells me whether the request is automated or
+            needs manual work. RIVYX waits to confirm the account until it can
+            read it back from the engine.
           </p>
         </Note>
-        <Note title="Usage that can be recomputed">
+        <Note title="Recalculating usage">
           <p>
-            Billable usage is derived from an append-only ledger of account
-            status events. Each period returns a SHA-256 hash of its ordered
-            detail, so the same ledger and period always produce the same
-            number.
+            I calculate billable usage from an append-only history of account status
+            changes. For each period I return a SHA-256 hash of the ordered
+            detail. I can recompute the total and check whether the underlying
+            entries changed.
           </p>
         </Note>
-        <Note title="Gates that are proven to fail">
+        <Note title="Testing the checks themselves">
           <p>
-            CI runs the brand gate and the migration lint against fixtures that
-            must fail, so a gate that stops catching anything breaks the build.
-            It also rebuilds the database from zero and checks the generated
-            types for drift.
+            I give CI examples of branding and migration mistakes that it has to reject. If
+            one slips through, the build fails. CI also rebuilds the database
+            from scratch and checks whether the generated types still match.
           </p>
         </Note>
       </Section>
 
       <Shot image={images.diagnostics} title="Diagnostics">
-        A firm snapshot and the usage computed by the metering function, with a
-        detail hash for each period.
+        I can inspect a firm’s usage and compare the detail hash for each period.
       </Shot>
 
-      <Section id="challenges" title="Challenges">
-        <Note title="Turning one firm's system into a product">
+      <Section id="challenges" title="Reworking the original code">
+        <Note title="Separating the brand from the code">
           <p>
-            The first code came from the Velocity Funds platform, and each ported commit records
-            where it came from. Firm-specific branding then had to come out of
-            the code, and the brand gate now fails CI if it returns.
+            I started with the Velocity Funds platform and recorded the source of each
+            commit I brought over. I pulled firm-specific branding out of the
+            code and added a CI check to catch it if it came back.
           </p>
         </Note>
-        <Note title="Building against an engine I cannot run locally">
+        <Note title="Testing without a live engine">
           <p>
-            The trading engine sits behind an adapter with a fake provider and
-            a shared contract suite, so the product can be built and tested
-            without live access. The production connector is incomplete. Live acceptance is pending.
+            A simulated provider implements the same interface as the trading connector.
+            Shared contract tests let me work through the account workflow
+            locally. I still need to finish the production connector and verify
+            it against a live engine.
           </p>
         </Note>
       </Section>
 
-      <Section id="state" title="Current state">
+      <Section id="state" title="Where RIVYX stands">
         <StateTable
           rows={[
             {
-              label: "Built on demo data",
+              label: "Demo",
               detail:
-                "Firm configuration, the trader portal, the firm console, read-only risk, and the trading adapter with its fake provider.",
+                "Firm settings, the trader portal, the firm console and read-only risk monitoring work with fictional data. The trading adapter uses a simulated provider.",
             },
             {
-              label: "Partly built",
-              detail: "The connector to a live trading engine.",
+              label: "In progress",
+              detail: "I’m still building the live trading connector.",
             },
             {
-              label: "Stubbed",
-              detail: "Payments use a fake provider, and the payout rail is a stub.",
+              label: "Simulated only",
+              detail: "Payments use a simulated provider. The payout integration is a stub.",
             },
             {
               label: "Planned",
               detail:
-                "The background worker, live risk enforcement, a real payment processor, and AI modules for traders and operators.",
+                "A background worker, live risk enforcement, payment processing and AI tools for traders and operators.",
             },
           ]}
         />
         <p>
-          RIVYX has no customers, and the first design-partner firm has not
-          started.
+          RIVYX has no customers. I haven’t started working with a design partner yet.
         </p>
         <p>
-          The monorepo has 11 workspaces, 19 tables under 29 row-level-security
-          policies, and 433 tests across 55 files.
+          The repository has 11 workspaces and 433 tests across 55 files. The database has
+          19 tables and 29 row-level security policies.
         </p>
       </Section>
     </CaseStudy>

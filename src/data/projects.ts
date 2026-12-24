@@ -3,35 +3,35 @@ import type { Project } from "@/types/content";
 export const core = {
   slug: "core",
   name: "CORE",
-  summary: "I’m building CORE, the research infrastructure for VELOCITY, a private proprietary quantitative trading firm. It preserves the data, assumptions and configuration behind each backtest so experiments can be reproduced and reviewed.",
-  state: "In development. Replay uses synthetic inputs. Live orders are unavailable.",
+  summary: "When two backtests give me different answers, I want to know why. I’m building CORE for VELOCITY, a private proprietary quantitative trading firm. It lets me trace each run back to the data and assumptions I used.",
+  state: "Replay is in development and uses synthetic inputs. Live orders are unavailable.",
 };
 
 export const velocity = {
   slug: "velocity",
   name: "Velocity Funds",
-  summary: "Velocity Funds began as a retail-facing proprietary trading firm offering futures evaluations. I built and operated its production platform, connecting payments, account provisioning, real-time market data and payout review.",
-  transition: "The firm later pivoted to quantitative research and proprietary trading as VELOCITY.",
-  state: "Operated May to July 2026. Public access ended in August.",
+  summary: "I founded Velocity Funds as a retail-facing proprietary trading firm offering futures evaluations. As its only engineer, I connected checkout to account setup, live market data, risk checks and payout reviews.",
+  transition: "After winding down evaluations, I shifted the firm’s focus to private quantitative research as VELOCITY.",
+  state: "Launched May 4, 2026. Operated through July 2026. Public access ended in August 2026.",
 };
 
 export const supportingProjects: Project[] = [
   {
     slug: "rivyx",
     name: "RIVYX",
-    summary: "White-label infrastructure for trading firms, with an isolated stack for each firm and a common interface for trading integrations.",
+    summary: "I’m building a trader portal and operations console designed to give each firm its own database, rules and branding.",
     state: "Demo on fictional data",
   },
   {
     slug: "resolveos",
     name: "ResolveOS",
-    summary: "A recovery CRM for commercial finance. Database permissions govern access to accounts, payments and follow-up work.",
-    state: "Production CRM with staging extensions",
+    summary: "My work in commercial finance led me to build a CRM for tracking overdue accounts, payments and follow-ups.",
+    state: "Production CRM · New workflows on staging",
   },
   {
     slug: "plate",
     name: "PLATE",
-    summary: "An iOS meal planner that balances a household’s budget and pantry inventory with a deterministic planning engine.",
+    summary: "I’m building an iOS meal planner that works out what a week of dinners costs and what you still need to buy.",
     state: "Unreleased",
   },
 ];
@@ -39,7 +39,7 @@ export const supportingProjects: Project[] = [
 export const launchSite = {
   slug: "velocityfunds-site",
   name: "Velocity Funds launch site",
-  summary: "The original 2026 website and lead capture system for Velocity Funds’ retail futures evaluations.",
+  summary: "I built the original site for the 2026 futures evaluations and connected its inquiry form to the platform’s CRM.",
   state: "Historical marketing site",
 };
 
