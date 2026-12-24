@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Atmosphere } from "@/components/Atmosphere";
 import { ImageZoom } from "@/components/ImageZoom";
 import { siteConfig } from "@/data/site";
 
@@ -35,7 +36,8 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body>
+      <body className="isolate">
+        <Atmosphere />
         {children}
         <ImageZoom />
       </body>

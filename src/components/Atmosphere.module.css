@@ -1,0 +1,39 @@
+/* One fixed field sits behind the entire document, including long case studies. */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 66% 80% at 86% 20%, #16457c45, transparent 77%),
+    radial-gradient(ellipse 44% 55% at 0% 100%, #0e376635, transparent 83%);
+}
+.field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#82bdff0e 1px, transparent 1px),
+    linear-gradient(90deg, #82bdff0e 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  mask-image: linear-gradient(115deg, #0009, #0001 29%, #000 82%);
+}
+.light {
+  opacity: 0;
+  width: 520px;
+  height: 420px;
+  background: radial-gradient(closest-side, #2873c51c, transparent);
+  transition: opacity .2s ease;
+}
+@media (max-width: 760px) {
+  .field { background: radial-gradient(ellipse 98% 72% at 96% 60%, #194e933d, transparent); }
+  .field::before { background-size: 32px 32px; }
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .light { display: none; }
+}
+@media print, (forced-colors: active) {
+  .field { display: none; }
+}

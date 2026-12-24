@@ -149,12 +149,22 @@ a {
 .frame-link .phone {
   transition: border-color 0.2s ease;
 }
-.frame-link:hover .frame,
-.frame-link:hover .phone {
-  border-color: var(--border-strong);
+.frame-link:is(:hover, :focus-visible) :is(.frame, .phone) {
+  border-color: var(--blue);
 }
-.frame-link:hover .phone {
-  border-color: rgba(255, 255, 255, 0.34);
+main.wrap > section[id], main.wrap > section:has(> h2), .contact-line {
+  position: relative;
+}
+main.wrap > section[id]::before,
+main.wrap > section:has(> h2)::before,
+.contact-line::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  height: 1px;
+  width: min(24%, 240px);
+  background: linear-gradient(90deg, var(--blue), transparent);
+  pointer-events: none;
 }
 
 .zoom-dialog {
