@@ -1,38 +1,42 @@
-import Link from "next/link";
-import { navLinks } from "@/data/navigation";
-import { CommandPaletteTrigger } from "@/components/CommandPalette";
+"use client";
 
-export function SiteNav() {
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { navLinks } from "@/data/navigation";
+
+export function SiteNav({ current }: { current?: string }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
   return (
-    <nav className="sticky top-4 z-60 px-(--gutter)" aria-label="Primary">
-      <div className="nav-glass mx-auto flex max-w-(--maxw) items-center justify-between gap-4 py-2.5 pr-3 pl-5">
-        <Link
-          href="/"
-          className="font-mono-technical text-[12.5px] tracking-[0.14em] text-ink"
-        >
-          JEFREY<b className="font-medium text-accent-bright">.</b>PERALTA
+    <header className="wrap" id="top">
+      <div className="mast"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }}
+        onKeyDown={(event) => {
+          if (open && event.key === "Escape") {
+            setOpen(false);
+            toggle.current?.focus();
+          }
+        }}
+      >
+        <Link href="/" className="identity" onClick={() => setOpen(false)}>
+          Jefrey Peralta<span aria-hidden="true">.</span>
         </Link>
-        <div className="flex items-center gap-1">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              target={"external" in link && link.external ? "_blank" : undefined}
-              rel={"external" in link && link.external ? "noopener noreferrer" : undefined}
-              className="hidden rounded-full px-3 py-2 font-mono-technical text-[11.5px] tracking-[0.1em] text-ink-muted uppercase transition-colors hover:bg-white/5 hover:text-ink sm:inline-block"
-            >
-              {link.label}{"external" in link && link.external ? " ↗" : ""}
-            </Link>
+        <button ref={toggle} type="button" className="menu-toggle"
+          aria-controls="navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Close" : "Menu"}
+        </button>
+        <nav aria-label="Primary" data-open={open} id="navigation">
+          {navLinks.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={current === href ? "page" : undefined}
+              onClick={() => setOpen(false)}>{label}</Link>
           ))}
-          <CommandPaletteTrigger className="rounded-full border border-edge px-3.5 py-2 font-mono-technical text-[11.5px] tracking-[0.08em] text-ink-muted uppercase transition-colors hover:border-edge-strong hover:text-ink" />
-          <Link
-            href="/#contact"
-            className="hidden rounded-full bg-accent px-4 py-2 font-mono-technical text-[11.5px] font-medium tracking-[0.08em] text-white uppercase transition-colors hover:bg-accent-bright hover:text-background min-[380px]:inline-block"
-          >
-            Contact
-          </Link>
-        </div>
+          <a href="/resume.pdf" onClick={() => setOpen(false)}>Resume <span aria-hidden="true">↗</span></a>
+          <a href="#contact" className="contact-link" onClick={() => setOpen(false)}>Contact</a>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }

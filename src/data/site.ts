@@ -1,27 +1,24 @@
 /**
  * Central site configuration. Every external link, contact detail, and
- * metadata string lives here — never hardcode these in components.
+ * metadata string lives here.
  *
- * NEXT_PUBLIC_SITE_URL may override the URL at deploy time (e.g. on
- * Vercel); the fallback is the canonical production deployment.
- *
- * Positioning note: the site leads with the broad software-engineering role
- * Jefrey is applying for now while preserving full-stack systems and applied
- * AI as differentiators. Past titles remain accurate in src/data/experience.ts.
+ * NEXT_PUBLIC_SITE_URL can override the URL at deploy time. The fallback is
+ * the canonical production domain.
  */
 export const siteConfig = {
   name: "Jefrey Peralta",
-  role: "Software Engineer · Full-Stack Systems · Applied AI",
-  tagline: "Production Software · Full-Stack Systems · Applied AI",
+  role: "Software Engineer",
+  tagline: "Financial systems and quantitative research",
+  company: "Velocity Labs",
   description:
-    "Software engineer who turns complex operational problems into production full-stack software and applied AI systems, from architecture through deployment and iteration.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jefrey-peralta.vercel.app",
-  location: "New Jersey, USA",
-  availability: "Open to software, product, and applied AI engineering roles",
+    "I’m Jefrey Peralta, a software engineer and founder of Velocity Labs. I built and ran Velocity Funds’ evaluation platform. Now I’m building CORE.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.jefreyperalta.dev",
+  location: "New Jersey",
   email: "peraltajefrey@gmail.com",
   links: {
     github: "https://github.com/TheRealTradeX",
     linkedin: "https://www.linkedin.com/in/jefrey-peralta-203719139/",
+    velocity: "https://velocityfunds.io",
     resume: "/resume.pdf",
   },
 } as const;

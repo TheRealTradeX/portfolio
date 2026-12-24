@@ -1,74 +1,45 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import { AmbientBackground } from "@/components/AmbientBackground";
+import { Atmosphere } from "@/components/Atmosphere";
+import { ImageZoom } from "@/components/ImageZoom";
 import { siteConfig } from "@/data/site";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const sans = localFont({ src: "../fonts/geist-latin.woff2", variable: "--geist", display: "swap" });
+const mono = localFont({ src: "../fonts/geist-mono-latin.woff2", variable: "--geist-mono", display: "swap" });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "optional",
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+const title = "Jefrey Peralta · Software Engineer and Founder of Velocity Labs";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${siteConfig.name} · ${siteConfig.role}`,
-    template: `%s · ${siteConfig.name}`,
-  },
+  title: { default: title, template: `%s · ${siteConfig.name}` },
   description: siteConfig.description,
-  keywords: [
-    "Software Engineer",
-    "Full-Stack Engineer",
-    "Product Engineer",
-    "Applied AI Engineer",
-    "Application Engineer",
-    "TypeScript Engineer",
-    "Forward Deployed Engineer",
-    "Production Systems",
-    "Jefrey Peralta",
-  ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${siteConfig.name} · ${siteConfig.role}`,
+    title,
     description: siteConfig.description,
-    url: siteConfig.url,
+    url: "/",
     siteName: siteConfig.name,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} · ${siteConfig.role}`,
+    title,
     description: siteConfig.description,
   },
-  robots: { index: true, follow: true },
+  robots: { index: process.env.VERCEL_ENV !== "preview", follow: true },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable}`}
-    >
-      <body>
-        <AmbientBackground />
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body className="relative isolate">
+        <Atmosphere />
         {children}
+        <ImageZoom />
       </body>
     </html>
   );

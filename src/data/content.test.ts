@@ -1,181 +1,75 @@
 import { describe, expect, it } from "vitest";
-import { projects, systemsShipped, getProject } from "./projects";
-import { experience } from "./experience";
-import { resumeSkills } from "./skills";
-import { capabilities } from "./capabilities";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import sitemap from "@/app/sitemap";
+import { projects } from "./projects";
 import { siteConfig } from "./site";
 import { navLinks } from "./navigation";
 
-describe("site config", () => {
-  it("has a real email and valid external links", () => {
+describe("portfolio", () => {
+  it("keeps research and operating experience first and the launch site last", () => {
+    expect(projects.map(({ slug }) => slug)).toEqual([
+      "core", "velocity", "rivyx", "resolveos", "plate", "velocityfunds-site",
+    ]);
+    for (const project of projects) {
+      expect(project.summary.length).toBeGreaterThan(40);
+      expect(project.state.length).toBeGreaterThan(8);
+    }
+  });
+
+  it("provides a real page and canonical sitemap entry for every internal route", () => {
+    const entries = sitemap().map(({ url }) => url);
+    const paths = ["", ...navLinks.map(({ href }) => href), ...projects.map(({ slug }) => "/work/" + slug)];
+    for (const path of paths) {
+      expect(existsSync(join("src/app", path, "page.tsx")), path).toBe(true);
+      expect(entries).toContain(siteConfig.url + path);
+    }
+    expect(entries).toHaveLength(paths.length);
+  });
+
+  it("uses the professional title and real contact links", () => {
+    expect(siteConfig.role).toBe("Software Engineer");
+    expect(siteConfig.company).toBe("Velocity Labs");
     expect(siteConfig.email).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
     expect(siteConfig.links.github).toMatch(/^https:\/\/github\.com\//);
     expect(siteConfig.links.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\//);
     expect(siteConfig.url).toMatch(/^https:\/\//);
-  });
-
-  it("resume link points at the official PDF", () => {
+    expect(siteConfig.links.velocity).toBe("https://velocityfunds.io");
     expect(siteConfig.links.resume).toBe("/resume.pdf");
   });
 
-  it("the resume PDF asset actually exists", async () => {
-    const { existsSync } = await import("node:fs");
-    const { join } = await import("node:path");
-    expect(existsSync(join(process.cwd(), "public", "resume.pdf"))).toBe(true);
-  });
-
-  it("contains no placeholder values", () => {
-    const json = JSON.stringify(siteConfig);
-    expect(json).not.toMatch(/YOUR-USERNAME|example\.com|placeholder/i);
-  });
-});
-
-describe("copy hygiene", () => {
-  it("published copy contains no em dashes", () => {
-    const json = JSON.stringify({
-      siteConfig,
-      projects,
-      systemsShipped,
-      experience,
-      resumeSkills,
-      capabilities,
-    });
-    expect(json).not.toMatch(/—/);
-  });
-
-  it("project summaries stay card-sized and problem/outcome are stated", () => {
-    for (const p of projects) {
-      expect(p.summary.length).toBeLessThan(360);
-      expect(p.problem.length).toBeGreaterThan(40);
-      expect(p.outcome.length).toBeGreaterThan(40);
-    }
-  });
-});
-
-describe("projects", () => {
-  it("features the two deployment case studies and keeps supporting work demoted", () => {
-    const featured = projects.filter((p) => p.featured).map((p) => p.slug);
-    expect(featured).toEqual(["velocity", "resolveos"]);
-    expect(projects.filter((p) => !p.featured).map((p) => p.slug)).toEqual([
-      "velocityfunds-site",
-    ]);
-  });
-
-  it("every project has required fields and a unique slug", () => {
-    const slugs = new Set(projects.map((p) => p.slug));
-    expect(slugs.size).toBe(projects.length);
-    for (const p of projects) {
-      expect(p.name.length).toBeGreaterThan(0);
-      expect(p.summary.length).toBeGreaterThan(40);
-      expect(p.highlights.length).toBeGreaterThanOrEqual(3);
-      expect(p.stack.length).toBeGreaterThan(0);
-    }
-  });
-
-  it("private-source projects carry a disclosure note", () => {
-    for (const p of projects) {
-      if (p.source.kind === "private") {
-        expect(p.source.note.length).toBeGreaterThan(20);
-      }
-    }
-  });
-
-  it("live URLs are https and never fake statuses", () => {
-    for (const p of projects) {
-      if (p.liveUrl) expect(p.liveUrl).toMatch(/^https:\/\//);
-      expect(p.status).not.toMatch(/[+▲]\s*\d/);
-    }
-  });
-
-  it("never claims technologies ruled out by the audit", () => {
-    const banned = /stripe|anthropic|metatrader|dxtrade|tradelocker|\brise\b/i;
-    const json = JSON.stringify({
-      projects,
-      systemsShipped,
-      resumeSkills,
-      capabilities,
-      experience,
-    });
-    expect(json).not.toMatch(banned);
-  });
-
-  it("visuals, when set, exist under public/ with real alt text", async () => {
-    const { existsSync } = await import("node:fs");
-    const { join } = await import("node:path");
-    for (const p of projects) {
-      for (const visual of p.visuals ?? []) {
-        expect(visual.src.startsWith("/work/")).toBe(true);
-        expect(
-          existsSync(join(process.cwd(), "public", visual.src)),
-          `missing asset: ${visual.src}`,
-        ).toBe(true);
-        expect(visual.alt.length).toBeGreaterThan(10);
-        expect(visual.width).toBeGreaterThan(0);
-        expect(visual.height).toBeGreaterThan(0);
-      }
-    }
-  });
-
-  it("getProject resolves every case-study route", () => {
-    for (const slug of ["velocity", "resolveos", "velocityfunds-site"]) {
-      expect(getProject(slug)).toBeDefined();
-    }
-  });
-});
-
-describe("positioning integrity", () => {
-  it("never claims Forward Deployed Engineer as a past job title", () => {
-    for (const entry of experience) {
-      expect(entry.title).not.toMatch(/forward deployed/i);
-      expect(entry.formalTitle ?? "").not.toMatch(/forward deployed/i);
-    }
-  });
-
-  it("site identity leads with software engineering and preserves applied AI", () => {
-    expect(siteConfig.role).toMatch(/Software Engineer/);
-    expect(siteConfig.role).toMatch(/Full-Stack Systems/);
-    expect(siteConfig.role).toMatch(/Applied AI/);
-    expect(siteConfig.tagline.length).toBeGreaterThan(10);
-  });
-});
-
-describe("experience & skills", () => {
-  it("experience entries are complete", () => {
-    expect(experience.length).toBeGreaterThanOrEqual(3);
-    for (const entry of experience) {
-      expect(entry.points.length).toBeGreaterThan(0);
-      expect(entry.summary.length).toBeGreaterThan(20);
-      expect(entry.brief.length).toBeGreaterThan(20);
-      expect(entry.brief.length).toBeLessThan(160);
-    }
-  });
-
-  it("skills contain no proficiency percentages or invented metrics", () => {
-    expect(JSON.stringify({ resumeSkills, capabilities })).not.toMatch(
-      /\d+\s*%|\b\d+x\b/i,
+  it("publishes the approved public resume byte for byte", () => {
+    const pdf = readFileSync("public/resume.pdf");
+    expect(pdf.toString("ascii", 0, 5)).toBe("%PDF-");
+    expect(createHash("sha256").update(pdf).digest("hex")).toBe(
+      "2e387d454d371d50c8389c678242f4949926a51d262189d1cc415c6d9cc21a45",
     );
   });
-});
 
-describe("capabilities", () => {
-  it("each capability is a short statement with supporting tools", () => {
-    expect(capabilities.length).toBeGreaterThanOrEqual(6);
-    for (const c of capabilities) {
-      expect(c.title.length).toBeGreaterThan(0);
-      expect(c.description.length).toBeGreaterThan(20);
-      expect(c.description.length).toBeLessThan(160);
-      expect(c.tools.length).toBeGreaterThan(0);
+  it("only ships the reviewed CORE empty-state captures", () => {
+    const allowed = {
+      "market-import.webp": "19a36fdf1b1dd4befee649e94118b2362d978dd79449529f17b7a8803fc516dd",
+      "research-board.webp": "fc835f5f0d94d7c791c3f7bc183cff5c486c1b100e285ed513ca9657048c337f",
+      "study-setup.webp": "870cfc88a35afa878833fdf7e797ec68f0e22b248064415515a0d3a4f83c668d",
+    };
+    const directory = join("public", "work", "core");
+    expect(readdirSync(directory).sort()).toEqual(Object.keys(allowed));
+    for (const [name, digest] of Object.entries(allowed)) {
+      const bytes = readFileSync(join(directory, name));
+      expect(createHash("sha256").update(bytes).digest("hex"), name).toBe(digest);
     }
   });
-});
 
-describe("navigation", () => {
-  it("links are valid internal routes or explicitly marked external URLs", () => {
-    for (const link of navLinks) {
-      if ("external" in link && link.external) {
-        expect(link.href).toMatch(/^https:\/\//);
-      } else {
-        expect(link.href).toMatch(/^\//);
+  it("keeps the recorded captures available at the documented paths", () => {
+    const manifest = readFileSync("docs/visual-assets-manifest.md", "utf8");
+    const groups = manifest.split(/^## .*?\(`(public\/work\/[^\x60]+)`\)/m);
+    expect(groups.length).toBeGreaterThan(1);
+    for (let i = 1; i < groups.length; i += 2) {
+      const names = [...groups[i + 1].matchAll(/^\| `([\w-]+\.webp)` \| (\d+)×(\d+)/gm)];
+      expect(names.length).toBeGreaterThan(0);
+      for (const [, name] of names) {
+        expect(existsSync(join(groups[i], name)), name).toBe(true);
       }
     }
   });

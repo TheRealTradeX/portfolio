@@ -1,25 +1,22 @@
 @import "tailwindcss";
 
-/* ── Design tokens ─────────────────────────────────────────── */
 :root {
-  --background: #07090d;
-  --surface: #0c1017;
-  --surface-raised: #111722;
-  --text: #f5f7fb;
-  --text-secondary: #a5afbd;
-  --muted: #79859a;
-  --accent: #4361f2; /* 5.0:1 on white text — AA at all sizes */
-  --accent-bright: #89a6ff;
-  --accent-soft: #bdd0ff;
-  --success: #53dfa5;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --glass: rgba(255, 255, 255, 0.035);
-  --glass-2: rgba(255, 255, 255, 0.022);
-
-  --radius: 16px;
-  --gutter: clamp(20px, 5vw, 64px);
-  --maxw: 1160px;
+  color-scheme: dark;
+  --background: #0b0d10;
+  --surface: #14171d;
+  --surface-raised: #1b2028;
+  --text: #f2f3f5;
+  --text-secondary: #c0c6d0;
+  --muted: #969fae;
+  --blue: #398bff;
+  --accent: #80b9ff;
+  --accent-bright: #b6d8ff;
+  --border: #303741;
+  --border-strong: #687484;
+  --gutter: clamp(20px, 5vw, 80px);
+  --maxw: 1440px;
+  --radius-frame: 8px;
+  --space: clamp(56px, 6vw, 96px);
 }
 
 @theme inline {
@@ -31,214 +28,67 @@
   --color-ink-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-bright: var(--accent-bright);
-  --color-accent-soft: var(--accent-soft);
-  --color-success: var(--success);
   --color-edge: var(--border);
   --color-edge-strong: var(--border-strong);
-  --font-display: var(--font-space-grotesk);
-  --font-body: var(--font-inter);
-  --font-mono-technical: var(--font-jetbrains);
+  --font-mono: var(--geist-mono);
+  --font-sans: var(--geist);
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 100px;
+  background: var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--text);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
+  font-family: var(--geist), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(88, 117, 255, 0.32);
+  background: #174a82;
   color: var(--text);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent-bright);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
-/* ── Shared primitives ─────────────────────────────────────── */
+a {
+  transition: color 0.15s ease;
+}
+
 .wrap {
-  max-width: var(--maxw);
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-.glass {
-  position: relative;
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.14) inset,
-    0 24px 60px -30px rgba(0, 0, 0, 0.9);
-}
-.glass::before {
-  content: "";
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: -1px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.28),
-    transparent
-  );
-  pointer-events: none;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.eyebrow::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--border), transparent);
-}
-
-/* ── Reveal on scroll ───────────────────────────────────────
-   Content is visible by default (fast first paint, works without
-   JS). The observer adds `rv-on` to <html> only after it mounts,
-   which arms the hidden state; elements already in view are
-   revealed in the same tick. */
-.rv {
+/* Inline text links. */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.8, 0.3, 1),
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
 }
-html.rv-on .rv:not(.in) {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-/* ── Ambient background (light cyberpunk) ──────────────────────
-   Fixed layer behind all content: fine engineering grid + drifting
-   glow fields + horizon sweep. Transform-only animation. */
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.ambient-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(137, 166, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(137, 166, 255, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(
-    130% 120% at 50% 0%,
-    rgba(0, 0, 0, 0.9),
-    rgba(0, 0, 0, 0.3) 60%,
-    transparent 100%
-  );
-}
-.ambient-orb {
-  position: absolute;
-  width: 60vw;
-  height: 60vw;
-  min-width: 480px;
-  min-height: 480px;
-  border-radius: 50%;
-  will-change: transform;
-}
-.ambient-orb-a {
-  top: -25%;
-  left: -12%;
-  background: radial-gradient(circle, rgba(67, 97, 242, 0.22), transparent 62%);
-  animation: ambient-drift-a 46s ease-in-out infinite alternate;
-}
-.ambient-orb-b {
-  top: 10%;
-  right: -22%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.16), transparent 62%);
-  animation: ambient-drift-b 58s ease-in-out infinite alternate;
-}
-.ambient-orb-c {
-  bottom: -30%;
-  left: 22%;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.12), transparent 62%);
-  animation: ambient-drift-c 52s ease-in-out infinite alternate;
-}
-@keyframes ambient-drift-a {
-  to {
-    transform: translate3d(9vw, 7vh, 0) scale(1.12);
-  }
-}
-@keyframes ambient-drift-b {
-  to {
-    transform: translate3d(-8vw, 12vh, 0) scale(0.92);
-  }
-}
-@keyframes ambient-drift-c {
-  to {
-    transform: translate3d(7vw, -9vh, 0) scale(1.08);
-  }
-}
-.ambient-horizon {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 8%,
-    rgba(137, 166, 255, 0.35),
-    rgba(139, 92, 246, 0.3),
-    transparent 92%
-  );
-  opacity: 0;
-  animation: ambient-sweep 14s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-@keyframes ambient-sweep {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.5;
-  }
-  55% {
-    opacity: 0.14;
-  }
-  100% {
-    transform: translateY(100vh);
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ambient-horizon {
-    display: none;
-  }
+.link:hover {
+  color: var(--accent-bright);
+  text-decoration-color: var(--accent-bright);
 }
 
-/* ── Skip link: revealed only by keyboard focus ────────────────
-   Clip-hidden by default: paints nothing at any scroll position, so
-   iOS overscroll bounce can never reveal it (moving it off-screen
-   with a transform did). :focus-visible (not :focus) means taps and
-   mobile focus restoration never reveal it — only a keyboard Tab. */
+/* Revealed only by keyboard focus. */
 .skip-link {
   position: fixed;
   top: 8px;
@@ -261,108 +111,82 @@ html.rv-on .rv:not(.in) {
   pointer-events: auto;
 }
 
-/* ── Nav shell: readable over scrolling content ────────────── */
-.nav-glass {
-  position: relative;
-  background: rgba(7, 9, 13, 0.72);
+/* Browser frame: a hairline and a thin title bar, nothing more. */
+.frame {
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 100px;
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
-    0 18px 40px -24px rgba(0, 0, 0, 0.9);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+}
+.frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.frame-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
 }
 
-/* ── Architecture field packets (pure CSS motion) ──────────── */
-.af-packet {
-  offset-rotate: 0deg;
-  animation-name: af-travel;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+/* Device frame: screen corners matched to the bezel. */
+.phone {
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13% / 6%;
+  background: #000;
 }
-@keyframes af-travel {
-  0% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.85;
-  }
-  92% {
-    opacity: 0.85;
-  }
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-@supports not (offset-path: path("M 0 0 L 1 1")) {
-  .af-packet {
-    display: none;
-  }
+.phone img {
+  border-radius: 12% / 5.5%;
 }
 
-/* ── Project showcase fallback visual ──────────────────────
-   Architecture-inspired backdrop for the pre-screenshot visual
-   summary: faint engineering grid + one cobalt glow. Static. */
-.showcase-visual {
-  background:
-    radial-gradient(120% 130% at 82% -10%, rgba(67, 97, 242, 0.16), transparent 55%),
-    linear-gradient(rgba(137, 166, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(137, 166, 255, 0.05) 1px, transparent 1px);
-  background-color: var(--surface);
-  background-size: auto, 34px 34px, 34px 34px;
+/* Linked screenshots brighten their edge on hover. */
+.frame-link .frame,
+.frame-link .phone {
+  transition: border-color 0.2s ease;
 }
-
-/* ── Project card pointer refraction ───────────────────────── */
-.tile {
-  transition:
-    transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1),
-    border-color 0.3s;
+.frame-link:is(:hover, :focus-visible) :is(.frame, .phone) {
+  border-color: var(--blue);
 }
-.tile:hover,
-.tile:focus-within {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
+main.wrap > section[id], main.wrap > section:has(> h2), .contact-line {
+  position: relative;
 }
-.tile::after {
+main.wrap > section[id]::before,
+main.wrap > section:has(> h2)::before,
+.contact-line::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
+  inset: -1px auto auto 0;
+  height: 1px;
+  width: min(24%, 240px);
+  background: linear-gradient(90deg, var(--blue), transparent);
   pointer-events: none;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(88, 117, 255, 0.12),
-    transparent 68%
-  );
-  opacity: 0;
-  transition: opacity 0.35s;
-}
-.tile:hover::after,
-.tile:focus-within::after {
-  opacity: 1;
 }
 
-/* ── Case-study expandable (native details) ────────────────────
-   Custom +/− indicator replaces the default disclosure triangle.
-   Closed disclosures do not render content in print; essential
-   facts must never live only inside one (authoring rule). */
-.cs-details > summary {
-  list-style: none;
+.zoom-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 3vw, 40px);
+  border: 0;
+  background: rgba(4, 5, 8, 0.94);
+  cursor: zoom-out;
 }
-.cs-details > summary::-webkit-details-marker {
-  display: none;
+.zoom-dialog::backdrop {
+  background: transparent;
 }
-.cs-details .cs-details-marker::after {
-  content: "+";
-}
-.cs-details[open] .cs-details-marker::after {
-  content: "−";
+.zoom-dialog img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-/* ── Print (resume route) ──────────────────────────────────── */
 @media print {
   :root {
     --background: #ffffff;
@@ -371,28 +195,80 @@ html.rv-on .rv:not(.in) {
     --text: #111318;
     --text-secondary: #3c4350;
     --muted: #5b6472;
+    --blue: #164d99;
+    --accent: #164d99;
+    --accent-bright: #10366e;
     --border: rgba(0, 0, 0, 0.15);
-  }
-  body {
-    background: #fff;
   }
   .no-print {
     display: none !important;
   }
 }
 
-/* ── Motion safety ─────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
-  html.rv-on .rv:not(.in) {
-    opacity: 1;
-    transform: none;
+}
+
+
+@layer base {
+  body { font-size: clamp(16px, 1.2vw, 18px); }
+  button { cursor: pointer; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+.mast, .identity, .mast nav, .foot-links, .contact-line, .signature {
+  display: flex;
+  align-items: center;
+}
+.mast, .signature, .contact-line { justify-content: space-between; }
+.mast { min-height: 84px; position: relative; gap: 18px; border-bottom: 1px solid var(--border); }
+.identity { align-items: baseline; line-height: 44px; font-weight: 600; font-size: 23px; letter-spacing: -.047em; }
+.identity span { color: var(--blue); font-size: 1.15em; line-height: 1; align-self: baseline; }
+.mast nav, .foot-links { gap: clamp(18px, 2.5vw, 40px); font-size: 15px; }
+.mast nav a, .foot-links a, .menu-toggle {
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+}
+.mast a:hover, .foot-links a:hover, .mast [aria-current] { color: var(--accent); }
+.mast nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+.mast nav .contact-link, .menu-toggle {
+  padding-inline: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text);
+}
+.menu-toggle { display: none; }
+.contact-line { gap: 24px; padding-block: var(--space); border-top: 1px solid var(--border); }
+.contact-line > a { font-size: clamp(20px, 3.8vw, 60px); letter-spacing: -.05em; overflow-wrap: anywhere; }
+.contact-line > a:hover { color: var(--accent); }
+.signature { padding-block: 22px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+.signature a { padding-block: 10px; }
+@media (max-width: 760px) {
+  .mast { min-height: 72px; }
+  .identity { font-size: 19px; }
+  .menu-toggle { display: flex; padding-inline: 12px; font-size: 15px; }
+  .mast nav { display: none; }
+  .mast nav[data-open="true"] {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 3;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    gap: 8px;
+    box-shadow: 0 18px 40px #0006;
   }
+  .contact-line { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .contact-line > a { font-size: clamp(19px, 6vw, 34px); }
 }

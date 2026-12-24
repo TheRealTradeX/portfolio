@@ -28,6 +28,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Serve the supplied PDF while the archived HTML resume awaits reconciliation.
+  async redirects() {
+    return [{ source: "/resume", destination: "/resume.pdf", permanent: false }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

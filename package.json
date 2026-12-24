@@ -8,8 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "resume:pdf": "node scripts/generate-resume-pdf.mjs"
+    "test": "vitest run"
   },
   "dependencies": {
     "next": "16.2.12",

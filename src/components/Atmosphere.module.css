@@ -1,0 +1,77 @@
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: size;
+  background:
+    radial-gradient(ellipse 56% 680px at 95% 235px, #154a8740, transparent),
+    radial-gradient(ellipse 38% 560px at 0 38%, #113f7333, transparent),
+    radial-gradient(ellipse 40% 530px at 96% 86%, #10356230, transparent);
+}
+
+.field svg {
+  position: absolute;
+  width: clamp(340px, 37vw, 670px);
+  left: -4%;
+  overflow: visible;
+  mask-image: linear-gradient(90deg, black 8%, #0009 39%, #0003 72%, transparent);
+}
+.field svg[data-right] {
+  right: -4%;
+  left: auto;
+  transform: scaleX(-1);
+}
+.field svg:nth-child(1) { top: -65px; }
+.field svg:nth-child(2) { top: min(24%, 480px); width: clamp(330px, 30vw, 560px); }
+.field svg:nth-child(3) { top: 49%; }
+.field svg:nth-child(4) { bottom: 1%; width: clamp(360px, 32vw, 520px); }
+
+.field path {
+  vector-effect: non-scaling-stroke;
+  stroke: #81baff;
+  stroke-width: .8;
+}
+.far { opacity: .16; }
+.near { opacity: .38; }
+.near path { stroke-opacity: .72; }
+.near circle { fill: #97c6ff; }
+.near .star { fill: var(--blue); }
+.near .accent { stroke: var(--blue); stroke-width: 1.15; stroke-opacity: .9; }
+
+/* Keep the reading column quiet even on short pages and narrow screens. */
+@container (height < 1750px) {
+  .field svg:nth-child(3) { display: none; }
+  .field svg:nth-child(2) { top: 32%; }
+  .field svg:nth-child(4) { bottom: -14%; left: auto; right: -4%; transform: rotate(180deg); }
+}
+@container (height < 1050px) {
+  .field svg:nth-child(4) { display: none; }
+}
+@media (max-width: 760px) {
+  .field svg:nth-child(n) {
+    width: 245px;
+    left: -61px;
+    mask-image: linear-gradient(90deg, black 18%, #0006 46%, transparent 94%);
+  }
+  .field svg[data-right] { left: auto; right: -58px; }
+  .field svg:nth-child(1) { top: -30px; }
+  .field svg:nth-child(2) { top: 21%; }
+  .field svg:nth-child(4) { bottom: 3%; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .near {
+    transition: transform .52s cubic-bezier(.2,.72,.26,1), opacity .45s;
+    transform: translate(var(--dx, 0), var(--dy, 0));
+  }
+  .far {
+    transition: transform .85s ease-out;
+    transform: translate(calc(var(--dx, 0px) * .38), calc(var(--dy, 0px) * .38));
+  }
+  .field svg[data-near] .near { opacity: .54; }
+}
+@media print, (forced-colors: active) {
+  .field { display: none; }
+}
