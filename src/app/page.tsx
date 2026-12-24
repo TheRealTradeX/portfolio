@@ -29,7 +29,7 @@ export default function HomePage() {
         <header className={styles.hero}>
           <div>
             <h1>Software engineering for financial systems <span>and quantitative research</span></h1>
-            <p>I’m Jefrey Peralta, a software engineer and founder of Velocity Labs. I built and ran the futures evaluation platform at Velocity Funds. Now I’m developing CORE in Python and TypeScript while studying computer science.</p>
+            <p>I founded Velocity Labs and built the futures evaluation platform behind Velocity Funds. Today I’m developing CORE in Python and TypeScript while studying computer science at Western Governors University.</p>
             <div className={styles.actions}>
               <Link href="/work/core">Read the CORE case study <span aria-hidden="true">↗</span></Link>
               <a href={siteConfig.links.github}>GitHub <span aria-hidden="true">↗</span></a>
