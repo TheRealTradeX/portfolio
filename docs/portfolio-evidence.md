@@ -157,6 +157,15 @@ synthetic replay and the absence of live order transmission. The portfolio
 describes research infrastructure in development without claiming live
 algorithmic trading.
 
+## CORE visual publication review · December 24, 2026
+
+The two interactive illustrations explain historical study design and synthetic
+replay without market prices, strategy rules or performance observations.
+The three workstation captures show empty states from the actual client.
+The review did not establish permission for public redistribution of genuine
+historical NQ observations. No chart data or substitute instrument is included.
+Any additional capture requires separate source, permission and privacy checks.
+
 ## Sensitive sources (never quote or screenshot)
 
 Forensics scripts and audit notes that reference real customers, production

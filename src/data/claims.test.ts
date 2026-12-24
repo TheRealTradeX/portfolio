@@ -114,6 +114,14 @@ describe("product status", () => {
     expect(matches(/Quantitative Developer|proven alpha|profitable strategy/i)).toEqual([]);
   });
 
+  it("keeps the public CORE study independent of the private application", () => {
+    const study = page("work/core");
+    const entry = readFileSync(join(root, "components", "ProjectEntry.tsx"), "utf8");
+    expect(study).toContain("<CoreWorkstation />");
+    expect(entry).toContain("isolated demo workspace");
+    expect(study + entry).not.toMatch(/localhost|127\.0\.0\.1|NEXT_PUBLIC_CORE|\bM?NQ\b|<iframe/i);
+  });
+
   it("RIVYX says it has no customers and names no vendor", () => {
     const study = page("work/rivyx");
     expect(study).toMatch(/no customers/);

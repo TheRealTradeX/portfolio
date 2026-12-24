@@ -57,6 +57,42 @@
   font-weight: 500;
   letter-spacing: -.05em;
 }
+.workstationLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 15px;
+}
+.workstationLinks > a:last-child { padding-block: 8px; }
+.workstation {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-inline: auto;
+  position: relative;
+}
+.workstation::before {
+  content: "";
+  position: absolute;
+  inset: -7% -4%;
+  background: radial-gradient(ellipse at 50% 48%, #398bff30, transparent 72%);
+  z-index: -1;
+  pointer-events: none;
+}
+.workstation img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #39495d;
+  border-radius: var(--radius-frame);
+  box-shadow: 0 16px 32px #0002;
+  transition: border-color .18s;
+}
+.workstation a:is(:hover, :focus-visible) img { border-color: var(--blue); }
+.workstation figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
 .lead dl > div, .background dl > div {
   display: grid;
   grid-template-columns: 1fr 2fr;

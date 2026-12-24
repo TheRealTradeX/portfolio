@@ -19,6 +19,25 @@ export function VelocityWebsite({ inline = false }: { inline?: boolean }) {
   );
 }
 
+export function CoreWorkstation() {
+  return (
+    <figure className={styles.workstation}>
+      <a className="frame-link block cursor-zoom-in" href="/work/core/research-board.webp" data-zoom>
+        <Image
+          src="/work/core/research-board.webp"
+          alt="CORE research board with an empty file explorer, experiment list and controls for saving inputs"
+          width={1360}
+          height={810}
+          unoptimized
+        />
+      </a>
+      <figcaption>
+        CORE research board. An isolated demo workspace with no instrument or experiments loaded.
+      </figcaption>
+    </figure>
+  );
+}
+
 function ProjectEntry({ project }: { project: Project }) {
   return (
     <li>
@@ -39,7 +58,7 @@ export function SelectedWork({ index = false }: { index?: boolean }) {
         <div>
           <h2>{core.name}</h2>
           <p>{core.summary}</p>
-          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[15px]">
+          <div className={styles.workstationLinks}>
             <Link className={styles.read} href="/work/core">Explore the workstation <span aria-hidden="true">→</span></Link>
             <VelocityWebsite />
           </div>
@@ -49,6 +68,7 @@ export function SelectedWork({ index = false }: { index?: boolean }) {
           <div><dt>Backtesting</dt><dd>Versioned configurations, trading costs and chronological holdouts.</dd></div>
           <div><dt>Simulation</dt><dd>{core.state}</dd></div>
         </dl>
+        <CoreWorkstation />
       </section>
       <section className={styles.spread}>
         <div>

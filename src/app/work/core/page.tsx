@@ -1,6 +1,6 @@
-import { CaseStudy, Intro, Note, Section, StateTable } from "@/components/product";
+import { CaseStudy, Intro, Note, Section, ShotPair, StateTable } from "@/components/product";
 import { CoreResearchFigure } from "@/components/CoreResearchFigure";
-import { VelocityWebsite } from "@/components/ProjectEntry";
+import { CoreWorkstation, VelocityWebsite } from "@/components/ProjectEntry";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -25,6 +25,10 @@ export default function CoreCaseStudy() {
           { label: "State", value: "Active research and development. Live orders are unavailable." },
         ]}
       />
+
+      <div className="mt-12">
+        <CoreWorkstation />
+      </div>
 
       <Section id="data" title="Where the data came from">
         <p>
@@ -57,9 +61,30 @@ export default function CoreCaseStudy() {
         </Note>
       </Section>
 
-      <div className="mx-auto mt-12 max-w-4xl">
-        <CoreResearchFigure />
-      </div>
+      <ShotPair
+        items={[
+          {
+            image: {
+              src: "/work/core/market-import.webp",
+              width: 1360,
+              height: 810,
+              alt: "Empty market data import dialog with fields for contract, source, interval and provenance",
+            },
+            title: "Market data import",
+            caption: "The form records where each file came from. No file or instrument is selected.",
+          },
+          {
+            image: {
+              src: "/work/core/study-setup.webp",
+              width: 1360,
+              height: 810,
+              alt: "Backtesting setup in CORE awaiting a saved strategy version",
+            },
+            title: "Study setup",
+            caption: "The empty workspace shows the prerequisite for a study. A saved version links the inputs to the run.",
+          },
+        ]}
+      />
 
       <Section id="simulation" title="Testing the order lifecycle">
         <p>
@@ -73,6 +98,10 @@ export default function CoreCaseStudy() {
           separate from the operator’s financial ledger.
         </p>
       </Section>
+
+      <div className="mx-auto mt-12 max-w-4xl">
+        <CoreResearchFigure />
+      </div>
 
       <Section id="state" title="Current scope">
         <p>

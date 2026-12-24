@@ -10,6 +10,20 @@ replaced. **Anonymized** means a real capture with identifying details masked.
 **None** means a public capture or the author's own data with nothing sensitive
 visible.
 
+## CORE (`public/work/core/`)
+
+The workstation client ran in an isolated browser with a neutral demo initiative
+and empty in-memory records. No private server, user profile, research archive
+or market feed was connected. The application supplies its own import modal
+backdrop. No screenshot was masked or retouched. The captures passed DOM,
+visual and local OCR review. Lossless WebP conversion preserved the source pixels.
+
+| File | Size | Data | Placement |
+|---|---|---|---|
+| `research-board.webp` | 1360×810 | Empty demo | Home, work, case study |
+| `market-import.webp` | 1360×810 | Empty form | Case study |
+| `study-setup.webp` | 1360×810 | Empty setup | Case study |
+
 ## ResolveOS (`public/work/resolveos/`)
 
 The real staging build at commit `5e2d5cb`, served locally against a synthetic
