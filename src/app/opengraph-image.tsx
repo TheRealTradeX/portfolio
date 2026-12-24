@@ -24,7 +24,7 @@ export default function OgImage() {
         <div style={{ display: "flex", fontSize: 76, fontWeight: 600 }}>
           {siteConfig.name}
         </div>
-        <div style={{ display: "flex", fontSize: 36, color: "#c4b5fd", marginTop: 16 }}>
+        <div style={{ display: "flex", fontSize: 36, color: "#398bff", marginTop: 16 }}>
           Software Engineering · Quantitative Research
         </div>
       </div>

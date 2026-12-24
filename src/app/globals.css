@@ -8,8 +8,9 @@
   --text: #f2f3f5;
   --text-secondary: #c0c6d0;
   --muted: #969fae;
-  --accent: #c4b5fd;
-  --accent-bright: #d6ccff;
+  --blue: #398bff;
+  --accent: #80b9ff;
+  --accent-bright: #b6d8ff;
   --border: #303741;
   --border-strong: #687484;
   --gutter: clamp(20px, 5vw, 80px);
@@ -50,7 +51,7 @@ body {
 }
 
 ::selection {
-  background: #594789;
+  background: #174a82;
   color: var(--text);
 }
 
@@ -73,7 +74,7 @@ a {
 
 /* Inline text links. */
 .link {
-  color: var(--text);
+  color: var(--accent);
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-decoration-thickness: 1px;
@@ -184,6 +185,9 @@ a {
     --text: #111318;
     --text-secondary: #3c4350;
     --muted: #5b6472;
+    --blue: #164d99;
+    --accent: #164d99;
+    --accent-bright: #10366e;
     --border: rgba(0, 0, 0, 0.15);
   }
   .no-print {
@@ -214,8 +218,8 @@ a {
 }
 .mast, .signature, .contact-line { justify-content: space-between; }
 .mast { min-height: 84px; position: relative; gap: 18px; border-bottom: 1px solid var(--border); }
-.identity { gap: 13px; font-weight: 500; font-size: 20px; letter-spacing: -.04em; }
-.identity svg { width: 38px; color: var(--accent); }
+.identity { align-items: baseline; line-height: 44px; font-weight: 600; font-size: 23px; letter-spacing: -.047em; }
+.identity span { color: var(--blue); font-size: 1.15em; line-height: 1; align-self: baseline; }
 .mast nav, .foot-links { gap: clamp(18px, 2.5vw, 40px); font-size: 15px; }
 .mast nav a, .foot-links a, .menu-toggle {
   color: var(--text-secondary);
@@ -225,6 +229,7 @@ a {
   gap: 8px;
 }
 .mast a:hover, .foot-links a:hover, .mast [aria-current] { color: var(--accent); }
+.mast nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
 .mast nav .contact-link, .menu-toggle {
   padding-inline: 18px;
   border: 1px solid var(--border-strong);
@@ -239,8 +244,7 @@ a {
 .signature a { padding-block: 10px; }
 @media (max-width: 760px) {
   .mast { min-height: 72px; }
-  .identity { font-size: 17px; gap: 8px; }
-  .identity svg { width: 30px; }
+  .identity { font-size: 19px; }
   .menu-toggle { display: flex; padding-inline: 12px; font-size: 15px; }
   .mast nav { display: none; }
   .mast nav[data-open="true"] {

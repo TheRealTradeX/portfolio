@@ -22,11 +22,7 @@ export function SiteNav({ current }: { current?: string }) {
         }}
       >
         <Link href="/" className="identity" onClick={() => setOpen(false)}>
-          <svg viewBox="0 0 42 32" fill="none" aria-hidden="true">
-            <path d="M2 22v2c0 7 11 7 13-1L20 3H9 M20 30L27 3h7c10 0 7 14-2 14h-8"
-              stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
-          </svg>
-          Jefrey Peralta
+          Jefrey Peralta<span aria-hidden="true">.</span>
         </Link>
         <button ref={toggle} type="button" className="menu-toggle"
           aria-controls="navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
